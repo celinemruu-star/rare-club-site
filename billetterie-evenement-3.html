@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Billetterie — RARE Club Bordeaux</title>
+<meta name="description" content="Réserve ta place pour la soirée mystère RARE Club du mardi 17 novembre à Bordeaux. Places limitées.">
+<link rel="canonical" href="https://rareclub.fr/billetterie-evenement-3.html">
+<link rel="icon" type="image/png" href="/favicon.png">
+<meta name="robots" content="noindex, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RARE Club">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://rareclub.fr/billetterie-evenement-3.html">
+<meta property="og:title" content="Billetterie — RARE Club Bordeaux">
+<meta property="og:description" content="Réserve ta place pour la soirée mystère RARE Club du mardi 17 novembre à Bordeaux.">
+<meta property="og:image" content="https://rareclub.fr/favicon.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+  :root{
+    --wine:#1a020b;
+    --wine-soft:#260c17;
+    --cream:#faf8f2;
+    --cream-dim:#e4ddcf;
+    --rose-dim: rgba(250,248,242,0.64);
+    --champagne-light:#ecd299;
+    --line: rgba(250,248,242,0.16);
+    --line-strong: rgba(250,248,242,0.3);
+    --font-display:'Playfair Display', Georgia, serif;
+    --font-body:'Inter', system-ui, -apple-system, sans-serif;
+    --font-mono:'IBM Plex Mono','Courier New',monospace;
+  }
+  *{box-sizing:border-box;}
+  body{background:var(--wine); color:var(--cream); font-family:var(--font-body); margin:0; line-height:1.55;}
+  a{color:inherit;}
+
+  nav{display:flex; align-items:center; justify-content:space-between; padding:22px 28px; max-width:620px; margin:0 auto;}
+  nav .word{font-family:var(--font-display); font-style:italic; font-weight:600; font-size:20px;}
+  nav .back{
+    display:flex; align-items:center; gap:6px;
+    font-family:var(--font-mono); font-size:11px; letter-spacing:0.1em; text-transform:uppercase;
+    color:var(--rose-dim); text-decoration:none; border:1px solid var(--line); border-radius:999px; padding:6px 13px;
+    transition:background 0.15s, color 0.15s, border-color 0.15s;
+  }
+  nav .back:hover{background:var(--cream); border-color:var(--cream); color:var(--wine);}
+
+  main{max-width:620px; margin:0 auto; padding:20px 28px 100px;}
+
+  .eyebrow{
+    font-family:var(--font-mono); font-size:11px; letter-spacing:0.18em; text-transform:uppercase;
+    color:var(--rose-dim); margin:0 0 14px;
+  }
+
+  .event-card{
+    display:flex; gap:16px; align-items:flex-start;
+    background:var(--wine-soft); border:1px solid var(--line);
+    padding:22px; margin-bottom:28px;
+  }
+  .event-card .thumb{
+    width:64px; height:64px; flex:none; border-radius:6px;
+    background:
+      radial-gradient(ellipse at 30% 20%, rgba(250,248,242,0.12), transparent 60%),
+      linear-gradient(160deg, var(--wine), var(--wine-soft));
+    border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--font-display); font-style:italic; font-size:24px; color:var(--rose-dim);
+  }
+  .event-card h2{font-family:var(--font-display); font-style:italic; font-weight:600; font-size:19px; margin:0 0 6px; color:var(--cream); text-wrap:balance;}
+  .event-card .guest{font-size:13px; color:var(--rose-dim); margin:0 0 10px;}
+  .event-card .meta{display:flex; flex-direction:column; gap:4px;}
+  .event-card .meta span{font-size:12.5px; color:var(--cream-dim);}
+  .event-card .meta svg, .other-card .dt svg{width:13px; height:13px; vertical-align:-2px; margin-right:5px; opacity:0.8;}
+
+  /* ---- top tabs : acheter / pack / cadeau ---- */
+  .tabs{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:24px;}
+  .tab-btn{
+    font-family:var(--font-mono); font-size:11px; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--rose-dim); background:transparent; border:1px solid var(--line); border-radius:999px;
+    padding:11px 18px; cursor:pointer; transition:background 0.15s, color 0.15s, border-color 0.15s;
+  }
+  .tab-btn.active{background:var(--cream); border-color:var(--cream); color:var(--wine);}
+  .tab-btn:not(.active):hover{border-color:var(--line-strong); color:var(--cream);}
+  .tab-panel{display:none;}
+  .tab-panel.active{display:block;}
+
+  /* ---- ticket option cards ---- */
+  .options{display:flex; flex-direction:column; gap:12px; margin-bottom:28px;}
+  .option{
+    display:flex; align-items:flex-start; justify-content:space-between; gap:14px;
+    border:1px solid var(--line); padding:18px 20px; cursor:pointer;
+    transition:border-color 0.15s ease, background 0.15s ease;
+  }
+  .option:hover{border-color:var(--line-strong);}
+  .option.selected{border-color:var(--cream); background:var(--wine-soft);}
+  .option .radio{
+    width:18px; height:18px; border-radius:50%; border:1.5px solid var(--line-strong); flex:none; margin-top:2px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .option.selected .radio::after{content:""; width:9px; height:9px; border-radius:50%; background:var(--cream);}
+  .option .opt-left{display:flex; gap:12px; flex:1;}
+  .option .opt-title{font-family:var(--font-display); font-style:italic; font-weight:600; font-size:16px; color:var(--cream); margin:0 0 4px;}
+  .option .opt-sub{font-size:12px; color:var(--rose-dim);}
+  .option .opt-price{font-family:var(--font-display); font-style:italic; font-weight:600; font-size:19px; color:var(--cream); flex:none; white-space:nowrap;}
+
+  /* ---- coordinates form ---- */
+  .coords{border-top:1px solid var(--line); padding-top:24px;}
+  .coords h3{font-family:var(--font-display); font-style:italic; font-weight:600; font-size:17px; margin:0 0 16px;}
+  .field{margin-bottom:14px;}
+  .field label{display:block; font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:var(--rose-dim); margin-bottom:6px;}
+  .field input, .field select{
+    width:100%; font-family:var(--font-body); font-size:14px; color:var(--cream);
+    background:var(--wine-soft); border:1px solid var(--line-strong); border-radius:8px;
+    padding:12px 14px;
+  }
+  .field input::placeholder{color:var(--rose-dim);}
+  .field select{appearance:none; background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8"><path d="M1 1l5 5 5-5" stroke="%23a9a79c" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'); background-repeat:no-repeat; background-position:right 14px center;}
+  .row2{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+
+  .pay-btn{
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    width:100%; font-family:var(--font-body); font-weight:600; font-size:13px;
+    letter-spacing:0.1em; text-transform:uppercase;
+    color:var(--wine); background:var(--cream); border:2px solid var(--cream); border-radius:999px;
+    padding:17px; cursor:pointer; margin-top:8px;
+    transition:background 0.15s, color 0.15s;
+  }
+  .pay-btn:hover{background:var(--wine); color:var(--cream); box-shadow:inset 0 0 0 1px var(--cream);}
+  .secure-note{
+    display:flex; align-items:center; justify-content:center; gap:7px;
+    font-family:var(--font-mono); font-size:11px; color:var(--rose-dim);
+    margin-top:14px; text-align:center;
+  }
+  .secure-note svg{flex:none;}
+  .manual-note{font-size:12px; color:var(--rose-dim); margin:0 0 20px; max-width:52ch;}
+
+  /* ---- gift / pack redemption option grid ---- */
+  .redeem-note{font-size:13px; color:var(--cream-dim); margin:0 0 20px; max-width:52ch;}
+
+  /* ---- other events ---- */
+  .other-events{margin:40px 0 32px; border:1px solid var(--line); padding:4px 16px;}
+  .other-events summary{
+    font-family:var(--font-mono); font-size:11px; letter-spacing:0.18em; text-transform:uppercase;
+    color:var(--rose-dim); cursor:pointer; list-style:none; padding:14px 0;
+  }
+  .other-events summary::-webkit-details-marker{display:none;}
+  .other-events summary::after{content:" +"; }
+  .other-events[open] summary::after{content:" −";}
+  .other-events .inner{padding-bottom:14px;}
+  .other-card{border:1px solid var(--line); margin-bottom:10px;}
+  .other-card summary{
+    display:flex; justify-content:space-between; align-items:center; gap:14px;
+    padding:14px 16px; cursor:pointer; list-style:none;
+  }
+  .other-card summary::-webkit-details-marker{display:none;}
+  .other-card:hover summary{border-color:var(--line-strong);}
+  .other-card .ti{font-family:var(--font-display); font-style:italic; font-weight:600; font-size:14.5px; margin:0 0 4px; text-wrap:balance;}
+  .other-card .dt{font-family:var(--font-mono); font-size:11px; color:var(--rose-dim);}
+  .other-card .arrow{flex:none; font-size:14px; color:var(--rose-dim); transition:transform 0.15s;}
+  .other-card[open] .arrow{transform:rotate(90deg);}
+  .other-card .panel{padding:0 16px 16px; border-top:1px solid var(--line); margin-top:2px;}
+  .other-card .panel p{font-size:12.5px; color:var(--cream-dim); margin:12px 0 14px;}
+  .other-card .panel a{
+    display:inline-block; font-family:var(--font-body); font-weight:600; font-size:11.5px;
+    letter-spacing:0.08em; text-transform:uppercase; text-decoration:none;
+    color:var(--wine); background:var(--cream); border-radius:999px; padding:10px 18px;
+    transition:background 0.15s, color 0.15s;
+  }
+  .other-card .panel a:hover{background:var(--wine); color:var(--cream); box-shadow:inset 0 0 0 1px var(--cream);}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="word">RARE Club</span>
+  <a class="back" href="/">← Retour</a>
+</nav>
+
+<main>
+
+  <div class="event-card">
+    <div class="thumb">R.</div>
+    <div>
+      <h2>Quelqu'un qui a vu ce qu'on ne voit jamais.</h2>
+      <p class="guest">Soirée mystère — invité·e dévoilé·e quelques semaines avant la date</p>
+      <div class="meta">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>Mardi 17 novembre 2026</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>19h00</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0112 2a7 7 0 017 7.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.3"/></svg>Chartrons, Bordeaux</span>
+      </div>
+    </div>
+  </div>
+
+  <details class="other-events">
+    <summary>D'autres soirées à venir</summary>
+    <div class="inner">
+      <details class="other-card">
+        <summary>
+          <div>
+            <p class="ti">Quelles sont les dernières découvertes dans l'espace ?</p>
+            <span class="dt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>Mardi 12 janvier 2027 · 19h00</span>
+          </div>
+          <span class="arrow">›</span>
+        </summary>
+        <div class="panel">
+          <p>Avec Franck Selsis, directeur de recherche CNRS — soirée exceptionnellement gratuite, places limitées à 40.</p>
+          <a href="/soiree-gratuite-franck-selsis.html">Réserver ma place gratuite</a>
+        </div>
+      </details>
+      <details class="other-card">
+        <summary>
+          <div>
+            <p class="ti">Un parcours qui sort de l'ordinaire.</p>
+            <span class="dt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>Mardi 10 novembre 2026 · 19h00</span>
+          </div>
+          <span class="arrow">›</span>
+        </summary>
+        <div class="panel">
+          <p>Invité pas encore dévoilé — inscris-toi pour être prévenu·e dès qu'il est annoncé, avant l'ouverture de la billetterie.</p>
+          <a href="/inscription.html">Être prévenu·e</a>
+        </div>
+      </details>
+    </div>
+  </details>
+
+  <div class="tabs">
+    <button class="tab-btn active" type="button" data-tab="buy">Acheter un billet</button>
+    <button class="tab-btn" type="button" data-tab="pack">J'ai déjà un pack</button>
+    <button class="tab-btn" type="button" data-tab="gift">J'ai un bon cadeau</button>
+  </div>
+
+  <!-- ===== ACHETER UN BILLET ===== -->
+  <div class="tab-panel active" id="panel-buy">
+
+    <div class="options" id="optionList">
+      <div class="option selected" data-opt="single" data-price="19" data-label="Billet unique">
+        <div class="opt-left"><div class="radio"></div><div><p class="opt-title">Billet unique</p></div></div>
+        <div class="opt-price">19€</div>
+      </div>
+      <div class="option" data-opt="duo" data-price="34" data-label="Je viens accompagné(e)">
+        <div class="opt-left"><div class="radio"></div><div><p class="opt-title">Je viens accompagné(e)</p><p class="opt-sub">2 billets · soit 17€ le billet</p></div></div>
+        <div class="opt-price">34€</div>
+      </div>
+      <div class="option" data-opt="pack3" data-price="48" data-label="Pack nominatif de 3 soirées">
+        <div class="opt-left"><div class="radio"></div><div><p class="opt-title">Pack nominatif de 3 soirées</p><p class="opt-sub">Soit 16€ le billet · valable 6 mois · place garantie jusqu'à 7 jours avant l'évènement</p></div></div>
+        <div class="opt-price">48€</div>
+      </div>
+      <div class="option" data-opt="pack5" data-price="70" data-label="Pack nominatif de 5 soirées">
+        <div class="opt-left"><div class="radio"></div><div><p class="opt-title">Pack nominatif de 5 soirées</p><p class="opt-sub">Soit 14€ le billet · valable 6 mois · place garantie jusqu'à 7 jours avant l'évènement</p></div></div>
+        <div class="opt-price">70€</div>
+      </div>
+    </div>
+
+    <div class="coords">
+      <h3>Tes coordonnées</h3>
+      <p class="manual-note">Les billets sont nominatifs — merci d'indiquer tes vrais prénom et nom, ils te seront demandés à l'entrée.</p>
+      <div class="row2">
+        <div class="field"><label for="fPrenom">Prénom</label><input id="fPrenom" type="text" placeholder="Prénom" required></div>
+        <div class="field"><label for="fNom">Nom</label><input id="fNom" type="text" placeholder="Nom" required></div>
+      </div>
+      <div class="field"><label for="fEmail">Adresse email</label><input id="fEmail" type="email" placeholder="Adresse email" required></div>
+      <div class="field">
+        <label for="fFrom">Comment nous as-tu connu ?</label>
+        <select id="fFrom">
+          <option value="">Choisis une option</option>
+          <option>Bouche à oreille</option>
+          <option>Instagram</option>
+          <option>TikTok</option>
+          <option>Moteur de recherche IA (ChatGPT, Perplexity…)</option>
+          <option>Autre</option>
+        </select>
+      </div>
+
+      <button class="pay-btn" type="button" id="buyBtn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        Continuer vers le paiement — <span id="buyPrice">19€</span>
+      </button>
+      <p class="secure-note">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        Paiement géré par HelloAsso — RARE Club ne stocke aucune donnée bancaire
+      </p>
+    </div>
+  </div>
+
+  <!-- ===== J'AI DÉJÀ UN PACK ===== -->
+  <div class="tab-panel" id="panel-pack">
+    <p class="redeem-note">Entre les coordonnées avec lesquelles tu as acheté ton pack pour réserver ta place à cette soirée. Ta place sera confirmée par email sous 24h.</p>
+    <div class="coords" style="border-top:none; padding-top:0;">
+      <div class="row2">
+        <div class="field"><label for="pPrenom">Prénom</label><input id="pPrenom" type="text" placeholder="Prénom" required></div>
+        <div class="field"><label for="pNom">Nom</label><input id="pNom" type="text" placeholder="Nom" required></div>
+      </div>
+      <div class="field"><label for="pEmail">Email utilisé à l'achat du pack</label><input id="pEmail" type="email" placeholder="Adresse email" required></div>
+      <button class="pay-btn" type="button" id="packBtn">Réserver ma place avec mon pack</button>
+    </div>
+  </div>
+
+  <!-- ===== J'AI UN BON CADEAU ===== -->
+  <div class="tab-panel" id="panel-gift">
+    <p class="redeem-note">Entre le code de ta carte cadeau pour réserver ta place à cette soirée. Ta place sera confirmée par email sous 24h.</p>
+    <div class="coords" style="border-top:none; padding-top:0;">
+      <div class="field"><label for="gCode">Code du bon cadeau</label><input id="gCode" type="text" placeholder="Ex. RARE-XXXXXX"></div>
+      <div class="row2">
+        <div class="field"><label for="gPrenom">Prénom</label><input id="gPrenom" type="text" placeholder="Prénom" required></div>
+        <div class="field"><label for="gNom">Nom</label><input id="gNom" type="text" placeholder="Nom" required></div>
+      </div>
+      <div class="field"><label for="gEmail">Adresse email</label><input id="gEmail" type="email" placeholder="Adresse email" required></div>
+      <button class="pay-btn" type="button" id="giftBtn">Valider mon bon cadeau</button>
+    </div>
+  </div>
+
+</main>
+
+<script>
+  /* ---- Google Analytics 4 : même logique de consentement que la page d'accueil
+     (préférence déjà enregistrée là-bas, partagée via le même domaine). ---- */
+  var GA_ID = 'G-ED3B4REJJ4';
+  var gaLoaded = false;
+  function loadGA(){
+    if (gaLoaded) return;
+    gaLoaded = true;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){ dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', GA_ID);
+    attachClickTracking();
+  }
+  function trackEvent(name, label){
+    if (window.gtag) gtag('event', name, { event_label: label });
+  }
+
+  /* ---- Microsoft Clarity : même logique de consentement ---- */
+  var CLARITY_ID = 'z5rwc8j31';
+  var clarityLoaded = false;
+  function loadClarity(){
+    if (clarityLoaded) return;
+    clarityLoaded = true;
+    (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", CLARITY_ID);
+  }
+  function loadAnalytics(){ loadGA(); loadClarity(); }
+
+  function labelOf(el){ return (el.textContent || '').trim().replace(/\s+/g,' ').slice(0,80); }
+  function attachClickTracking(){
+    document.addEventListener('click', function(e){
+      var ticketEl = e.target.closest('.pay-btn, .ci-remove, [data-add]');
+      if (ticketEl) { trackEvent('ticket_click', labelOf(ticketEl)); return; }
+      var tabEl = e.target.closest('.tab-btn');
+      if (tabEl) { trackEvent('button_click', labelOf(tabEl)); }
+    });
+  }
+  try {
+    var savedPrefs = JSON.parse(localStorage.getItem('rareClubCookiePrefs') || '{}');
+    if (savedPrefs.analytics) loadAnalytics();
+  } catch(e){}
+
+  // ---- tabs ----
+  document.querySelectorAll('.tab-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+      document.querySelectorAll('.tab-panel').forEach(function(p){ p.classList.remove('active'); });
+      btn.classList.add('active');
+      document.getElementById('panel-' + btn.getAttribute('data-tab')).classList.add('active');
+    });
+  });
+
+  // ---- ticket options ----
+  var selected = { opt: 'single', price: 19, label: 'Billet unique' };
+  document.querySelectorAll('.option').forEach(function(opt){
+    opt.addEventListener('click', function(){
+      document.querySelectorAll('.option').forEach(function(o){ o.classList.remove('selected'); });
+      opt.classList.add('selected');
+      selected = { opt: opt.getAttribute('data-opt'), price: opt.getAttribute('data-price'), label: opt.getAttribute('data-label') };
+      document.getElementById('buyPrice').textContent = selected.price + '€';
+    });
+  });
+
+  function validCoords(prenom, nom, email){
+    if (!prenom || !nom || !email) { alert('Merci de remplir prénom, nom et email — les billets sont nominatifs.'); return false; }
+    return true;
+  }
+
+  document.getElementById('buyBtn').addEventListener('click', function(){
+    var prenom = document.getElementById('fPrenom').value.trim();
+    var nom = document.getElementById('fNom').value.trim();
+    var email = document.getElementById('fEmail').value.trim();
+    if (!validCoords(prenom, nom, email)) return;
+    alert('Maquette uniquement — ' + selected.label + ' (' + selected.price + '€) pour ' + prenom + ' ' + nom + '.\nRedirigera vers le paiement sécurisé HelloAsso une fois le lien de billetterie branché.');
+  });
+
+  document.getElementById('packBtn').addEventListener('click', function(){
+    var prenom = document.getElementById('pPrenom').value.trim();
+    var nom = document.getElementById('pNom').value.trim();
+    var email = document.getElementById('pEmail').value.trim();
+    if (!validCoords(prenom, nom, email)) return;
+    var subject = encodeURIComponent('RARE Club — Réservation avec mon pack');
+    var body = encodeURIComponent('Bonjour,\n\nJe souhaite réserver ma place pour la soirée du 17 novembre avec mon pack.\n\nPrénom : ' + prenom + '\nNom : ' + nom + '\nEmail utilisé à l\'achat du pack : ' + email);
+    window.location.href = 'mailto:contact.rareclub@gmail.com?subject=' + subject + '&body=' + body;
+  });
+
+  document.getElementById('giftBtn').addEventListener('click', function(){
+    var code = document.getElementById('gCode').value.trim();
+    var prenom = document.getElementById('gPrenom').value.trim();
+    var nom = document.getElementById('gNom').value.trim();
+    var email = document.getElementById('gEmail').value.trim();
+    if (!validCoords(prenom, nom, email)) return;
+    var subject = encodeURIComponent('RARE Club — Bon cadeau');
+    var body = encodeURIComponent('Bonjour,\n\nJe souhaite utiliser mon bon cadeau pour la soirée du 17 novembre.\n\nCode : ' + (code || '(non renseigné)') + '\nPrénom : ' + prenom + '\nNom : ' + nom + '\nEmail : ' + email);
+    window.location.href = 'mailto:contact.rareclub@gmail.com?subject=' + subject + '&body=' + body;
+  });
+</script>
+
+</body>
+</html>
