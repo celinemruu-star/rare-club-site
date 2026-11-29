@@ -7,6 +7,14 @@ const EVENT_TITLES = {
   'evenement-3': "Quelqu'un qui a vu ce qu'on ne voit jamais.",
 };
 
+// Nombre total de places (billets "single" + "duo", 1 duo = 2 places) par soirée.
+// Les packs (pack3/pack5) sont des crédits pour de futures soirées, pas des
+// places réservées pour cette date précise : ils ne comptent pas dans ce quota.
+const EVENT_CAPACITY = {
+  'evenement-1': 40,
+  'evenement-3': 40,
+};
+
 export async function onRequestPost(context) {
   const { request, env } = context;
 
@@ -30,6 +38,21 @@ export async function onRequestPost(context) {
   if (!prenom || !nom || !email) return json({ error: 'missing_fields' }, 400);
   if (!optionType || !optionLabel || !priceEuros || priceEuros <= 0) {
     return json({ error: 'missing_option' }, 400);
+  }
+
+  if (optionType === 'single' || optionType === 'duo') {
+    const capacity = EVENT_CAPACITY[event];
+    if (capacity) {
+      const wanted = optionType === 'duo' ? 2 : 1;
+      const row = await env.DB.prepare(
+        `SELECT COALESCE(SUM(quantity), 0) as sold FROM billets
+         WHERE event_slug = ? AND status = 'paid' AND option_type IN ('single', 'duo')`
+      ).bind(event).first();
+      const sold = row ? row.sold : 0;
+      if (sold + wanted > capacity) {
+        return json({ error: 'complet' }, 409);
+      }
+    }
   }
 
   const origin = new URL(request.url).origin;

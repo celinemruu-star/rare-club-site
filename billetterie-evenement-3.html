@@ -414,6 +414,10 @@
       .then(function(r){ return r.json(); })
       .then(function(data){
         if (data.url) { window.location.href = data.url; return; }
+        if (data.error === 'complet') {
+          window.location.href = '/liste-attente-billetterie.html?event=evenement-3';
+          return;
+        }
         throw new Error(data.error || 'erreur inconnue');
       })
       .catch(function(){
