@@ -40,7 +40,7 @@ export async function onRequestPost(context) {
   const now = new Date().toISOString();
 
   const countRow = await env.DB.prepare(
-    'SELECT COUNT(*) as c FROM inscriptions WHERE event_slug = ? AND status = "confirmed"'
+    "SELECT COUNT(*) as c FROM inscriptions WHERE event_slug = ? AND status = 'confirmed'"
   ).bind(event).first();
   const current = countRow ? countRow.c : 0;
 
@@ -55,10 +55,10 @@ export async function onRequestPost(context) {
   // la capacité malgré la vérification initiale, on repasse la dernière place en liste d'attente.
   if (status === 'confirmed') {
     const recheck = await env.DB.prepare(
-      'SELECT COUNT(*) as c FROM inscriptions WHERE event_slug = ? AND status = "confirmed"'
+      "SELECT COUNT(*) as c FROM inscriptions WHERE event_slug = ? AND status = 'confirmed'"
     ).bind(event).first();
     if (recheck.c > capacity) {
-      await env.DB.prepare('UPDATE inscriptions SET status = "waitlist" WHERE id = ?').bind(id).run();
+      await env.DB.prepare("UPDATE inscriptions SET status = 'waitlist' WHERE id = ?").bind(id).run();
       status = 'waitlist';
     }
   }

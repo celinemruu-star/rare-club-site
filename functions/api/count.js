@@ -19,7 +19,7 @@ export async function onRequestGet(context) {
   }
 
   const row = await env.DB.prepare(
-    'SELECT COUNT(*) as c FROM inscriptions WHERE event_slug = ? AND status = "confirmed"'
+    "SELECT COUNT(*) as c FROM inscriptions WHERE event_slug = ? AND status = 'confirmed'"
   ).bind(event).first();
   const count = row ? row.c : 0;
 
