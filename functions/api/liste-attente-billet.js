@@ -4,6 +4,7 @@
 
 const EVENT_TITLES = {
   'evenement-1': "Quelles sont les dernières découvertes dans l'espace ?",
+  'evenement-2': "Un parcours qui sort de l'ordinaire.",
   'evenement-3': "Quelqu'un qui a vu ce qu'on ne voit jamais.",
 };
 

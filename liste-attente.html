@@ -101,7 +101,7 @@
     <a class="cta" href="/#events">Voir les prochaines soirées</a>
   </div>
 
-  <div class="card">
+  <div class="card" id="formCard">
     <p class="section-label">S'inscrire sur la liste d'attente</p>
     <p style="margin-top:0;">Aucun paiement ici. Si quelqu'un se désiste, on contacte la liste dans l'ordre.</p>
 
@@ -111,8 +111,8 @@
       <div class="field"><input type="email" id="email" placeholder="Adresse email" required></div>
       <div class="field"><input type="tel" id="tel" placeholder="Numéro de téléphone"></div>
       <div class="field">
-        <select id="source" required>
-          <option value="" disabled selected hidden>Comment nous as-tu connu ?</option>
+        <select id="source">
+          <option value="" disabled selected hidden>Comment nous as-tu connu ? (optionnel)</option>
           <option value="Instagram">Instagram</option>
           <option value="TikTok">TikTok</option>
           <option value="Bouche à oreille">Bouche à oreille</option>
@@ -120,8 +120,14 @@
           <option value="Autre">Autre</option>
         </select>
       </div>
-      <button type="submit" class="cta" style="width:100%; border:none;">Je m'inscris</button>
+      <button type="submit" class="cta" id="submitBtn" style="width:100%; border:none;">Je m'inscris</button>
     </form>
+  </div>
+
+  <div class="card center" id="doneCard" style="display:none;">
+    <h2>C'est noté !</h2>
+    <p>Tu es sur la liste d'attente. On te recontacte par email si une place se libère.</p>
+    <a class="cta" href="/#events">Voir les prochaines soirées</a>
   </div>
 
 </main>
@@ -129,23 +135,32 @@
 <script>
   document.getElementById('waitlistForm').addEventListener('submit', function(e){
     e.preventDefault();
-    var prenom = document.getElementById('prenom').value;
-    var nom = document.getElementById('nom').value;
-    var email = document.getElementById('email').value;
-    var tel = document.getElementById('tel').value;
+    var prenom = document.getElementById('prenom').value.trim();
+    var nom = document.getElementById('nom').value.trim();
+    var email = document.getElementById('email').value.trim();
+    var tel = document.getElementById('tel').value.trim();
     var source = document.getElementById('source').value;
-    var body = [
-      "Prénom : " + prenom,
-      "Nom : " + nom,
-      "Email : " + email,
-      "Téléphone : " + (tel || "—"),
-      "Connu via : " + source,
-      "Événement : Un parcours qui sort de l'ordinaire — mardi 10 novembre 2026"
-    ].join("\n");
-    var mailto = "mailto:contact.rareclub@gmail.com?subject=" +
-      encodeURIComponent("RARE Club — Inscription liste d'attente") +
-      "&body=" + encodeURIComponent(body);
-    window.location.href = mailto;
+
+    var btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.textContent = 'Un instant…';
+
+    fetch('/api/liste-attente-billet', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ event: 'evenement-2', prenom: prenom, nom: nom, email: email, tel: tel, source: source }),
+    })
+      .then(function(r){ return r.json(); })
+      .then(function(data){
+        if (!data.ok) throw new Error(data.error || 'erreur inconnue');
+        document.getElementById('formCard').style.display = 'none';
+        document.getElementById('doneCard').style.display = 'block';
+      })
+      .catch(function(){
+        btn.disabled = false;
+        btn.textContent = 'Je m\'inscris';
+        alert('Une erreur est survenue, réessaie dans un instant.');
+      });
   });
 </script>
 
