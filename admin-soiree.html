@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contrôle entrée — RARE Club</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+  :root{
+    --wine:#1a020b; --wine-soft:#260c17; --cream:#faf8f2; --rose-dim: rgba(250,248,242,0.64);
+    --line: rgba(250,248,242,0.16); --champagne:#d9b872; --ok:#7fbf7f; --wait:#e0b84d;
+  }
+  *{box-sizing:border-box;}
+  body{background:var(--wine); color:var(--cream); font-family:system-ui,-apple-system,sans-serif; margin:0; padding:20px;}
+  h1{font-size:18px; margin:0 0 4px;}
+  .sub{font-size:12px; color:var(--rose-dim); margin:0 0 16px;}
+  #keyScreen{max-width:320px; margin:60px auto; text-align:center;}
+  #keyScreen input{width:100%; padding:12px; font-size:15px; border-radius:8px; border:1px solid var(--line); background:var(--wine-soft); color:var(--cream); margin-bottom:10px;}
+  #keyScreen button, .refresh-btn{width:100%; padding:12px; font-size:13px; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; border:none; border-radius:999px; background:var(--cream); color:var(--wine); cursor:pointer;}
+  #app{display:none; max-width:640px; margin:0 auto;}
+  .stats{display:flex; gap:10px; margin-bottom:14px; flex-wrap:wrap;}
+  .stat{background:var(--wine-soft); border:1px solid var(--line); border-radius:10px; padding:10px 14px; font-size:12px; flex:1; min-width:110px;}
+  .stat b{display:block; font-size:20px;}
+  input#search{width:100%; padding:11px 14px; font-size:14px; border-radius:8px; border:1px solid var(--line); background:var(--wine-soft); color:var(--cream); margin-bottom:14px;}
+  .row{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 14px; border-bottom:1px solid var(--line);}
+  .row.checked{opacity:0.45;}
+  .row .name{font-size:14px;}
+  .row .sub2{font-size:11px; color:var(--rose-dim);}
+  .tag{font-size:10px; text-transform:uppercase; padding:2px 8px; border-radius:999px; margin-left:6px;}
+  .tag.confirmed{background:rgba(127,191,127,0.2); color:var(--ok);}
+  .tag.waitlist{background:rgba(224,184,77,0.2); color:var(--wait);}
+  .checkin-btn{font-size:11px; font-weight:600; text-transform:uppercase; padding:8px 14px; border-radius:999px; border:1px solid var(--line); background:transparent; color:var(--cream); cursor:pointer; white-space:nowrap;}
+  .checkin-btn.done{background:var(--ok); color:var(--wine); border-color:var(--ok);}
+  .err{color:#e9a3a3; font-size:12px; margin-top:8px;}
+</style>
+</head>
+<body>
+
+<div id="keyScreen">
+  <h1>Contrôle entrée</h1>
+  <p class="sub">Entre le code admin pour voir la liste.</p>
+  <input type="password" id="keyInput" placeholder="Code admin">
+  <button onclick="loadList()">Voir la liste</button>
+  <p class="err" id="keyErr" style="display:none;">Code incorrect.</p>
+</div>
+
+<div id="app">
+  <h1>Franck Selsis — 3 novembre</h1>
+  <p class="sub">Coche au fur et à mesure que les gens arrivent.</p>
+  <div class="stats">
+    <div class="stat"><b id="statConfirmed">0</b>confirmés</div>
+    <div class="stat"><b id="statPresent">0</b>présents</div>
+    <div class="stat"><b id="statWaitlist">0</b>liste d'attente</div>
+  </div>
+  <input type="text" id="search" placeholder="Rechercher un nom…">
+  <div id="list"></div>
+  <button class="refresh-btn" style="margin-top:14px;" onclick="loadList()">Rafraîchir</button>
+</div>
+
+<script>
+  var EVENT_SLUG = 'franck-selsis';
+  var KEY = '';
+  var DATA = [];
+
+  function loadList(){
+    KEY = document.getElementById('keyInput') ? document.getElementById('keyInput').value : KEY;
+    fetch('/api/admin-liste?event=' + EVENT_SLUG + '&key=' + encodeURIComponent(KEY))
+      .then(function(r){ if (!r.ok) throw new Error('unauthorized'); return r.json(); })
+      .then(function(data){
+        DATA = data.results || [];
+        document.getElementById('keyScreen').style.display = 'none';
+        document.getElementById('app').style.display = 'block';
+        render();
+      })
+      .catch(function(){
+        document.getElementById('keyErr').style.display = 'block';
+      });
+  }
+
+  function render(filter){
+    filter = (filter || '').toLowerCase();
+    var list = document.getElementById('list');
+    list.innerHTML = '';
+    var confirmed = 0, present = 0, waitlist = 0;
+
+    DATA.forEach(function(p){
+      if (p.status === 'confirmed') confirmed++;
+      if (p.status === 'waitlist') waitlist++;
+      if (p.checked_in) present++;
+
+      var full = (p.prenom + ' ' + p.nom).toLowerCase();
+      if (filter && full.indexOf(filter) === -1) return;
+
+      var row = document.createElement('div');
+      row.className = 'row' + (p.checked_in ? ' checked' : '');
+      row.innerHTML =
+        '<div>' +
+          '<div class="name">' + p.prenom + ' ' + p.nom + '<span class="tag ' + p.status + '">' + (p.status === 'confirmed' ? 'Confirmé' : 'Attente') + '</span></div>' +
+          '<div class="sub2">' + p.email + (p.telephone ? ' · ' + p.telephone : '') + ' · #' + p.id + '</div>' +
+        '</div>';
+
+      var btn = document.createElement('button');
+      btn.className = 'checkin-btn' + (p.checked_in ? ' done' : '');
+      btn.textContent = p.checked_in ? '✓ Présent' : 'Marquer présent';
+      btn.onclick = function(){ toggleCheckin(p, !p.checked_in); };
+      row.appendChild(btn);
+      list.appendChild(row);
+    });
+
+    document.getElementById('statConfirmed').textContent = confirmed;
+    document.getElementById('statPresent').textContent = present;
+    document.getElementById('statWaitlist').textContent = waitlist;
+  }
+
+  function toggleCheckin(p, value){
+    fetch('/api/admin-checkin', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ key: KEY, id: p.id, checked_in: value })
+    })
+      .then(function(r){ return r.json(); })
+      .then(function(){
+        p.checked_in = value ? 1 : 0;
+        render(document.getElementById('search').value);
+      });
+  }
+
+  document.getElementById('search').addEventListener('input', function(e){
+    render(e.target.value);
+  });
+</script>
+
+</body>
+</html>
