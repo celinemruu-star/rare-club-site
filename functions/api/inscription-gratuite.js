@@ -86,17 +86,87 @@ async function sendTicketEmail(env, { id, prenom, nom, email, event }) {
   const qrBase64 = arrayBufferToBase64(qrBuffer);
 
   const html = `
-    <div style="font-family:Arial,Helvetica,sans-serif; max-width:480px; margin:0 auto; color:#1a020b;">
-      <h1 style="font-size:20px; margin-bottom:6px;">C'est confirmé, ${escapeHtml(prenom)} !</h1>
-      <p>Ta place pour <strong>${escapeHtml(ev.title)}</strong> est réservée.</p>
-      <p style="background:#f4efe6; padding:10px 14px; border-radius:8px; display:inline-block;">
-        Cette soirée est <strong>exceptionnellement gratuite</strong>.
-      </p>
-      <p><strong>${escapeHtml(ev.date)}</strong><br>${escapeHtml(ev.lieu)}</p>
-      <p>Ton billet (QR code) est en pièce jointe — présente-le à l'entrée, sur ton téléphone ou imprimé.</p>
-      <p style="font-size:12px; color:#888;">Numéro de billet : ${id}</p>
-      <p style="font-size:12px; color:#888;">À bientôt,<br>RARE Club</p>
-    </div>
+    <!doctype html>
+    <html>
+    <body style="margin:0; padding:32px 16px; background:#e9e4d8; font-family:Georgia,'Times New Roman',serif;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:480px; margin:0 auto; background:#ffffff; border-radius:14px; overflow:hidden; border:1px solid #e4ddcf;">
+
+      <tr>
+        <td style="background:#1a020b; padding:28px 32px; text-align:center;">
+          <div style="font-family:Georgia,'Times New Roman',serif; font-style:italic; font-weight:700; font-size:22px; color:#f7f1e6; letter-spacing:0.01em;">RARE Club</div>
+        </td>
+      </tr>
+
+      <tr>
+        <td style="padding:34px 32px 24px; text-align:center;">
+          <div style="display:inline-block; font-family:'Courier New',monospace; font-size:10.5px; letter-spacing:0.14em; text-transform:uppercase; color:#1a020b; background:#d9b872; border-radius:999px; padding:5px 14px; margin-bottom:18px;">
+            Soirée exceptionnellement gratuite
+          </div>
+          <h1 style="font-family:Georgia,'Times New Roman',serif; font-style:italic; font-weight:700; font-size:21px; color:#1a020b; margin:0 0 8px; line-height:1.3;">
+            C'est réservé, ${escapeHtml(prenom)} !
+          </h1>
+          <p style="font-family:Arial,Helvetica,sans-serif; font-size:13.5px; color:#6b6457; margin:0; line-height:1.6;">
+            Ta place est confirmée pour :
+          </p>
+        </td>
+      </tr>
+
+      <tr>
+        <td style="padding:0 32px;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#faf8f2; border:1px solid #e4ddcf; border-radius:10px;">
+            <tr>
+              <td style="padding:20px 22px;">
+                <p style="font-family:Georgia,'Times New Roman',serif; font-style:italic; font-size:16.5px; color:#1a020b; margin:0 0 10px; line-height:1.35;">
+                  ${escapeHtml(ev.title)}
+                </p>
+                <p style="font-family:Arial,Helvetica,sans-serif; font-size:12.5px; color:#6b6457; margin:0 0 14px; line-height:1.6;">
+                  Avec Franck Selsis — Directeur de recherche CNRS, spécialiste des exoplanètes.
+                </p>
+                <table role="presentation" cellpadding="0" cellspacing="0">
+                  <tr>
+                    <td style="font-family:'Courier New',monospace; font-size:11.5px; color:#1a020b; padding-bottom:5px;">📅&nbsp; ${escapeHtml(ev.date)}</td>
+                  </tr>
+                  <tr>
+                    <td style="font-family:'Courier New',monospace; font-size:11.5px; color:#1a020b;">📍&nbsp; ${escapeHtml(ev.lieu)}</td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+
+      <tr>
+        <td style="padding:28px 32px; text-align:center;">
+          <p style="font-family:Arial,Helvetica,sans-serif; font-size:12px; color:#6b6457; margin:0 0 16px;">
+            Présente ce billet à l'entrée — sur ton téléphone ou imprimé.
+          </p>
+          <table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 auto; border:1px solid #e4ddcf; border-radius:12px;">
+            <tr>
+              <td style="padding:16px;">
+                <img src="cid:qr-ticket" width="200" height="200" alt="QR code billet" style="display:block; border-radius:6px;">
+              </td>
+            </tr>
+          </table>
+          <p style="font-family:'Courier New',monospace; font-size:11px; letter-spacing:0.08em; color:#a39c8c; margin:16px 0 0;">
+            N° BILLET&nbsp; ${id}
+          </p>
+        </td>
+      </tr>
+
+      <tr>
+        <td style="padding:24px 32px 30px; border-top:1px solid #e4ddcf; text-align:center;">
+          <p style="font-family:Arial,Helvetica,sans-serif; font-size:11.5px; color:#a39c8c; margin:0; line-height:1.6;">
+            À bientôt,<br>
+            <span style="font-family:Georgia,'Times New Roman',serif; font-style:italic; color:#1a020b; font-size:13px;">RARE Club</span><br>
+            Bordeaux
+          </p>
+        </td>
+      </tr>
+
+    </table>
+    </body>
+    </html>
   `;
 
   const res = await fetch('https://api.resend.com/emails', {
@@ -110,7 +180,7 @@ async function sendTicketEmail(env, { id, prenom, nom, email, event }) {
       to: [email],
       subject: 'Ton billet RARE Club — ' + ev.title,
       html,
-      attachments: [{ filename: 'billet-rare-club.png', content: qrBase64 }],
+      attachments: [{ filename: 'billet-rare-club.png', content: qrBase64, content_id: 'qr-ticket' }],
     }),
   });
 
