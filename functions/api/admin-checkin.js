@@ -16,7 +16,9 @@ export async function onRequestPost(context) {
   }
   if (!body.id) return json({ error: 'missing_id' }, 400);
 
-  await env.DB.prepare('UPDATE inscriptions SET checked_in = ? WHERE id = ?')
+  const table = body.table === 'billets' ? 'billets' : 'inscriptions';
+
+  await env.DB.prepare('UPDATE ' + table + ' SET checked_in = ? WHERE id = ?')
     .bind(body.checked_in ? 1 : 0, body.id)
     .run();
 
