@@ -810,6 +810,17 @@
   function absoluteUrl(url){
     return /^(https?:|mailto:)/i.test(url) ? url : "https://rareclub.fr" + url;
   }
+  var organizationLd = {
+    "@type": "Organization",
+    "@id": "https://rareclub.fr/#organization",
+    "name": "RARE Club",
+    "url": "https://rareclub.fr/",
+    "logo": "https://rareclub.fr/favicon.png",
+    "description": "Chaque mardi à Bordeaux : une heure d'interview face à un profil rare, suivie d'un verre entre curieux.",
+    "sameAs": [
+      "https://www.instagram.com/rareclubfr"
+    ]
+  };
   var eventsLd = EVENTS.map(function(ev){
     var node = {
       "@type": "Event",
@@ -848,7 +859,7 @@
   ldScript.type = 'application/ld+json';
   ldScript.textContent = JSON.stringify({
     "@context": "https://schema.org",
-    "@graph": eventsLd
+    "@graph": [organizationLd].concat(eventsLd)
   });
   document.head.appendChild(ldScript);
 </script>
