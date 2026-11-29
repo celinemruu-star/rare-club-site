@@ -278,7 +278,7 @@
       </button>
       <p class="secure-note">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-        Paiement géré par HelloAsso — RARE Club ne stocke aucune donnée bancaire
+        Paiement sécurisé par Stripe — RARE Club ne stocke aucune donnée bancaire
       </p>
     </div>
   </div>
@@ -393,7 +393,34 @@
     var nom = document.getElementById('fNom').value.trim();
     var email = document.getElementById('fEmail').value.trim();
     if (!validCoords(prenom, nom, email)) return;
-    alert('Maquette uniquement — ' + selected.label + ' (' + selected.price + '€) pour ' + prenom + ' ' + nom + '.\nRedirigera vers le paiement sécurisé HelloAsso une fois le lien de billetterie branché.');
+
+    var btn = document.getElementById('buyBtn');
+    btn.disabled = true;
+    btn.textContent = 'Un instant…';
+
+    fetch('/api/create-checkout-session', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        event: 'evenement-1',
+        optionType: selected.opt,
+        optionLabel: selected.label,
+        price: selected.price,
+        prenom: prenom,
+        nom: nom,
+        email: email,
+      }),
+    })
+      .then(function(r){ return r.json(); })
+      .then(function(data){
+        if (data.url) { window.location.href = data.url; return; }
+        throw new Error(data.error || 'erreur inconnue');
+      })
+      .catch(function(){
+        btn.disabled = false;
+        btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Continuer vers le paiement — <span id="buyPrice">' + selected.price + '€</span>';
+        alert('Une erreur est survenue, réessaie dans un instant.');
+      });
   });
 
   document.getElementById('packBtn').addEventListener('click', function(){
