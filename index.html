@@ -699,7 +699,9 @@
       descFr: "Astrophysicien au CNRS, spécialiste des exoplanètes. Il a participé à la première détection d'une molécule dans l'atmosphère d'une exoplanète, à la découverte de Kepler-186 f, et à l'étude des sept planètes de Trappist-1. Lauréat d'une bourse ERC et du prix Chercheur de l'année en Aquitaine, il travaille aujourd'hui sur la mission Ariel de l'ESA.",
       descEn: "A CNRS astrophysicist specializing in exoplanets. He took part in the first-ever detection of a molecule in an exoplanet's atmosphere, the discovery of Kepler-186f, and the study of the seven TRAPPIST-1 planets. An ERC grant recipient and Aquitaine Researcher of the Year, he now works on ESA's Ariel mission.",
       soldOut: false,
-      ticketUrl: "/soiree-gratuite-franck-selsis.html"
+      ticketUrl: "/soiree-gratuite-franck-selsis.html",
+      eventSlug: "evenement-1",
+      freeEvent: true
     },
     {
       dateFr: "Mardi 19 janvier 2027", dateEn: "Tuesday, January 19, 2027",
@@ -718,16 +720,21 @@
       descFr: "Description à venir.",
       descEn: "Description coming soon.",
       soldOut: false,
-      ticketUrl: "/billetterie-evenement-2.html"
+      ticketUrl: "/billetterie-evenement-2.html",
+      eventSlug: "evenement-2"
     }
   ];
 
-  var waitlistUrl = "/liste-attente.html";
+  function waitlistUrlFor(ev){
+    if (ev.freeEvent) return ev.ticketUrl;
+    return '/liste-attente-billetterie.html?event=' + encodeURIComponent(ev.eventSlug || '');
+  }
 
   var MOIS_FR = ['JANV.','FÉVR.','MARS','AVR.','MAI','JUIN','JUIL.','AOÛT','SEPT.','OCT.','NOV.','DÉC.'];
+  var MOIS_EN = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
   function dateBadge(iso){
     var d = new Date(iso);
-    return { day: String(d.getDate()).padStart(2,'0'), month: MOIS_FR[d.getMonth()] };
+    return { day: String(d.getDate()).padStart(2,'0'), monthFr: MOIS_FR[d.getMonth()], monthEn: MOIS_EN[d.getMonth()] };
   }
   var ICON_CAL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>';
   var ICON_CLOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>';
@@ -741,7 +748,7 @@
     card.className = 'poster' + (ev.soldOut ? ' soldout' : '');
     var stampHtml = ev.soldOut ? '<div class="stamp"><span class="fr">Complet</span><span class="en">Sold out</span></div>' : '';
     var buttonsHtml = ev.soldOut
-      ? '<a class="ticket-btn" style="opacity:1;" href="' + waitlistUrl + '" target="_blank" rel="noopener"><span class="fr">Rejoindre la liste d\'attente</span><span class="en">Join the waitlist</span></a>'
+      ? '<a class="ticket-btn" style="opacity:1;" href="' + waitlistUrlFor(ev) + '" target="_blank" rel="noopener"><span class="fr">Rejoindre la liste d\'attente</span><span class="en">Join the waitlist</span></a>'
       : '<a class="ticket-btn" href="' + ev.ticketUrl + '" target="_blank" rel="noopener"><span class="fr">Prendre un ticket</span><span class="en">Get a ticket</span></a>';
 
     var guestHtml = ev.mystery
@@ -758,7 +765,7 @@
     var badge = dateBadge(ev.startISO);
     var bannerHtml =
       '<div class="poster-banner" style="background-image:url(\'' + ev.bannerImg + '\'); background-position:' + (ev.bannerPos || 'center') + ';">' +
-        '<div class="poster-badge-date"><span class="day">' + badge.day + '</span><span class="month">' + badge.month + '</span></div>' +
+        '<div class="poster-badge-date"><span class="day">' + badge.day + '</span><span class="month"><span class="fr">' + badge.monthFr + '</span><span class="en">' + badge.monthEn + '</span></span></div>' +
         '<button type="button" class="poster-like" data-like-id="' + idx + '" aria-label="Favori">' + ICON_HEART + '</button>' +
       '</div>';
 
@@ -835,7 +842,7 @@
       },
       "offers": {
         "@type": "Offer",
-        "url": absoluteUrl(ev.soldOut ? waitlistUrl : ev.ticketUrl),
+        "url": absoluteUrl(ev.soldOut ? waitlistUrlFor(ev) : ev.ticketUrl),
         "availability": ev.soldOut ? "https://schema.org/SoldOut" : "https://schema.org/InStock"
       }
     };
