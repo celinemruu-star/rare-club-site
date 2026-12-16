@@ -144,7 +144,7 @@
     transition:border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
   }
   .poster:hover{border-color:var(--cream); transform:translateY(-4px); box-shadow:0 14px 28px rgba(0,0,0,0.35);}
-  .poster-banner{position:relative; height:150px; background-size:cover; background-position:center;}
+  .poster-banner{position:relative; height:220px; background-size:cover; background-position:center;}
   .poster-banner::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(26,2,11,0) 35%, var(--wine-soft) 100%);}
   .poster-badge-date{
     position:absolute; top:12px; left:12px; z-index:2;
@@ -163,12 +163,6 @@
   .poster-like svg{width:15px; height:15px;}
   .poster-like.liked{color:var(--champagne); border-color:var(--champagne);}
   .poster-like.liked svg{fill:currentColor;}
-  .poster-avatar{
-    position:absolute; left:18px; bottom:14px; z-index:2;
-    width:54px; height:54px; border-radius:50%;
-    background-size:cover; background-position:center;
-    border:2px solid var(--cream); box-shadow:0 4px 10px rgba(0,0,0,0.45);
-  }
   .poster-body{padding:22px 26px 28px;}
   .poster.soldout .poster-banner{opacity:0.35;}
   .poster.soldout .poster-body > *:not(.ticket-row){opacity:0.35;}
@@ -715,8 +709,8 @@
       lieuEn: "Chartrons, Bordeaux — address shared with registrants",
       titreFr: "Un parcours qui sort de l'ordinaire.", titreEn: "A life story out of the ordinary.",
       categorieFr: "Profilage & FBI", categorieEn: "Profiling & FBI",
-      bannerImg: "img/evt-conversation.jpg",
-      guestPhoto: "img/evt-choura-sayed.jpg",
+      bannerImg: "img/evt-choura-sayed.jpg",
+      bannerPos: "center 13%",
       mystery: false,
       guestName: "Choura Sayed",
       guestRoleFr: "Ancienne profileuse du FBI",
@@ -778,10 +772,9 @@
 
     var badge = dateBadge(ev.startISO);
     var bannerHtml =
-      '<div class="poster-banner" style="background-image:url(\'' + ev.bannerImg + '\');">' +
+      '<div class="poster-banner" style="background-image:url(\'' + ev.bannerImg + '\'); background-position:' + (ev.bannerPos || 'center') + ';">' +
         '<div class="poster-badge-date"><span class="day">' + badge.day + '</span><span class="month">' + badge.month + '</span></div>' +
         '<button type="button" class="poster-like" data-like-id="' + idx + '" aria-label="Favori">' + ICON_HEART + '</button>' +
-        (ev.guestPhoto ? '<div class="poster-avatar" style="background-image:url(\'' + ev.guestPhoto + '\');"></div>' : '') +
       '</div>';
 
     var bodyHtml =
