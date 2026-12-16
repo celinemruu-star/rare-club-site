@@ -8,6 +8,11 @@ const EVENT_INFO = {
     date: 'Mardi 12 janvier 2027 · 19h00',
     lieu: 'Chartrons, Bordeaux — adresse communiquée par email',
   },
+  'evenement-2': {
+    title: "Comment le FBI entre dans la tête d'un tueur ?",
+    date: 'Mardi 19 janvier 2027 · 19h00',
+    lieu: 'Chartrons, Bordeaux — adresse communiquée par email',
+  },
   'evenement-3': {
     title: "Quelqu'un qui a vu ce qu'on ne voit jamais.",
     date: 'Mardi 26 janvier 2027 · 19h00',

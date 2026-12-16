@@ -5,6 +5,7 @@
 
 const EVENT_CAPACITY = {
   'evenement-1': 40,
+  'evenement-2': 70,
   'evenement-3': 40,
 };
 
