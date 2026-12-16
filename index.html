@@ -708,11 +708,15 @@
       lieuFr: "Chartrons, Bordeaux — adresse communiquée aux inscrit·e·s",
       lieuEn: "Chartrons, Bordeaux — address shared with registrants",
       titreFr: "Un parcours qui sort de l'ordinaire.", titreEn: "A life story out of the ordinary.",
-      categorieFr: "Soirée mystère", categorieEn: "Mystery evening",
-      bannerImg: "https://images.unsplash.com/photo-1578911489158-334e5cd2a051?q=80&w=1200&auto=format&fit=crop",
-      mystery: true,
-      descFr: "Deuxième soirée du cycle RARE Club. Les détails de l'invité seront dévoilés quelques semaines avant la date.",
-      descEn: "Second evening of the RARE Club cycle. Guest details will be revealed a few weeks before the date.",
+      categorieFr: "Profilage & FBI", categorieEn: "Profiling & FBI",
+      bannerImg: "img/evt-choura-sayed.jpg",
+      bannerPos: "center 18%",
+      mystery: false,
+      guestName: "Choura Sayed",
+      guestRoleFr: "Ancienne profileuse du FBI",
+      guestRoleEn: "Former FBI profiler",
+      descFr: "Description à venir.",
+      descEn: "Description coming soon.",
       soldOut: true,
       ticketUrl: "mailto:contact.rareclub@gmail.com?subject=RARE%20Club%20—%20R%C3%A9server%20ma%20place%20(10%20d%C3%A9c.)"
     },
@@ -768,7 +772,7 @@
 
     var badge = dateBadge(ev.startISO);
     var bannerHtml =
-      '<div class="poster-banner" style="background-image:url(\'' + ev.bannerImg + '\');">' +
+      '<div class="poster-banner" style="background-image:url(\'' + ev.bannerImg + '\'); background-position:' + (ev.bannerPos || 'center') + ';">' +
         '<div class="poster-badge-date"><span class="day">' + badge.day + '</span><span class="month">' + badge.month + '</span></div>' +
         '<button type="button" class="poster-like" data-like-id="' + idx + '" aria-label="Favori">' + ICON_HEART + '</button>' +
       '</div>';
