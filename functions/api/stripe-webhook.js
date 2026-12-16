@@ -73,7 +73,55 @@ export async function onRequestPost(context) {
     // pour éviter que Stripe ne renvoie l'événement en boucle.
   }
 
+  try {
+    await notifyRareClub(env, { id, prenom, nom, email, event, optionType, optionLabel, quantity, amountCents });
+  } catch (err) {
+    // Idem : une notif ratée ne doit pas faire échouer le webhook.
+  }
+
   return new Response('ok', { status: 200 });
+}
+
+const NOTIFY_EMAIL = 'contact.rareclub@gmail.com';
+
+async function notifyRareClub(env, { id, prenom, nom, email, event, optionType, optionLabel, quantity, amountCents }) {
+  const ev = EVENT_INFO[event];
+  const html = `
+    <!doctype html>
+    <html>
+    <body style="font-family:Arial,Helvetica,sans-serif; font-size:14px; color:#1a020b; padding:20px;">
+      <h2 style="font-family:Georgia,serif;">Nouveau billet payé</h2>
+      <p><strong>Soirée :</strong> ${escapeHtml(ev ? ev.title : event)}</p>
+      <p>
+        <strong>Prénom :</strong> ${escapeHtml(prenom)}<br>
+        <strong>Nom :</strong> ${escapeHtml(nom)}<br>
+        <strong>Email :</strong> ${escapeHtml(email)}<br>
+        <strong>Option :</strong> ${escapeHtml(optionLabel)} (${escapeHtml(optionType)}, ${quantity} place${quantity > 1 ? 's' : ''})<br>
+        <strong>Montant :</strong> ${(amountCents / 100).toFixed(2)}€
+      </p>
+      <p style="color:#6b6457; font-size:12px;">N° billet ${id}</p>
+    </body>
+    </html>
+  `;
+
+  const res = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: {
+      Authorization: 'Bearer ' + env.RESEND_API_KEY,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      from: env.RESEND_FROM || 'RARE Club <billets@rareclub.fr>',
+      to: [NOTIFY_EMAIL],
+      subject: 'Nouveau billet payé — ' + (ev ? ev.title : event),
+      html,
+    }),
+  });
+
+  if (!res.ok) {
+    const text = await res.text();
+    throw new Error('Resend error: ' + res.status + ' ' + text);
+  }
 }
 
 async function sendPaidTicketEmail(env, { id, prenom, nom, email, event, optionType, optionLabel, quantity }) {
