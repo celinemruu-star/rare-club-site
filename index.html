@@ -585,6 +585,7 @@
   document.getElementById('langToggle').addEventListener('click', function(){
     var isEn = document.body.classList.toggle('lang-en');
     this.textContent = isEn ? 'FR' : 'EN';
+    if (typeof fitTitlesTwoLines === 'function') fitTitlesTwoLines();
   });
 
   /* Newsletter : le formulaire poste directement vers la liste Brevo
@@ -783,6 +784,30 @@
 
     card.innerHTML = bannerHtml + bodyHtml + stampHtml;
     grid.appendChild(card);
+  });
+
+  /* Les titres longs doivent toujours tenir sur 2 lignes : si le texte
+     déborde sur une 3e ligne à la taille normale, on réduit juste ce
+     titre-là jusqu'à ce qu'il tienne, sans toucher aux titres courts. */
+  function fitTitlesTwoLines(){
+    document.querySelectorAll('.poster h3').forEach(function(h3){
+      h3.style.fontSize = '';
+      var size = parseFloat(getComputedStyle(h3).fontSize);
+      var lineHeight = parseFloat(getComputedStyle(h3).lineHeight);
+      var guard = 0;
+      while (h3.getBoundingClientRect().height > lineHeight * 2 + 1 && size > 14 && guard < 20) {
+        size -= 0.5;
+        h3.style.fontSize = size + 'px';
+        lineHeight = parseFloat(getComputedStyle(h3).lineHeight);
+        guard++;
+      }
+    });
+  }
+  fitTitlesTwoLines();
+  var fitResizeTimer;
+  window.addEventListener('resize', function(){
+    clearTimeout(fitResizeTimer);
+    fitResizeTimer = setTimeout(fitTitlesTwoLines, 150);
   });
 
   /* Favoris : préférence stockée localement sur l'appareil du visiteur
