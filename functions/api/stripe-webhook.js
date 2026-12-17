@@ -9,7 +9,7 @@ const EVENT_INFO = {
     lieu: 'Washbar, Bordeaux',
   },
   'evenement-2': {
-    title: "Comment le FBI entre dans la tête d'un tueur ?",
+    title: "Comment les profilers du FBI entrent dans la tête d'un tueur ?",
     date: 'Mardi 19 janvier 2027 · 19h00',
     lieu: 'Magnus, Bordeaux',
   },
