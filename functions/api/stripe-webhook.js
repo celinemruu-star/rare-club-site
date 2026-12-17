@@ -6,12 +6,12 @@ const EVENT_INFO = {
   'evenement-1': {
     title: "Quelles sont les dernières découvertes dans l'espace ?",
     date: 'Mardi 12 janvier 2027 · 19h00',
-    lieu: 'Chartrons, Bordeaux — adresse communiquée par email',
+    lieu: 'Washbar, Bordeaux',
   },
   'evenement-2': {
     title: "Comment le FBI entre dans la tête d'un tueur ?",
     date: 'Mardi 19 janvier 2027 · 19h00',
-    lieu: 'Chartrons, Bordeaux — adresse communiquée par email',
+    lieu: 'Magnus, Bordeaux',
   },
   'evenement-3': {
     title: "Quelqu'un qui a vu ce qu'on ne voit jamais.",

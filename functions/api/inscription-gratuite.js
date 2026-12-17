@@ -12,7 +12,7 @@ const EVENTS = {
   'franck-selsis': {
     title: "Quelles sont les dernières découvertes dans l'espace ?",
     date: 'Mardi 12 janvier 2027 · 19h00',
-    lieu: 'Chartrons, Bordeaux — adresse communiquée par email',
+    lieu: 'Washbar, Bordeaux',
   },
 };
 
