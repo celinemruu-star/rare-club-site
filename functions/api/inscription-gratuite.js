@@ -4,17 +4,10 @@
 // disponible, sinon place en liste d'attente.
 
 // Capacité par soirée gratuite. Ajoute une ligne ici pour une future soirée gratuite.
-const CAPACITIES = {
-  'franck-selsis': 40,
-};
+// (franck-selsis n'est plus gratuite — voir billetterie-evenement-1.html / create-checkout-session.js)
+const CAPACITIES = {};
 
-const EVENTS = {
-  'franck-selsis': {
-    title: "Quelles sont les dernières découvertes dans l'espace ?",
-    date: 'Mardi 12 janvier 2027 · 19h00',
-    lieu: 'Washbar, Bordeaux',
-  },
-};
+const EVENTS = {};
 
 export async function onRequestPost(context) {
   const { request, env } = context;

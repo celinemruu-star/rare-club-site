@@ -69,10 +69,11 @@ export async function onRequestPost(context) {
   params.append('line_items[0][price_data][product_data][name]', optionLabel + ' — ' + eventTitle);
   params.append('success_url', origin + '/billet-confirme.html?session_id={CHECKOUT_SESSION_ID}');
   const CANCEL_PATHS = {
+    'evenement-1': '/billetterie-evenement-1.html',
     'evenement-2': '/billetterie-evenement-2.html',
     'evenement-3': '/billetterie-evenement-3.html',
   };
-  params.append('cancel_url', origin + (CANCEL_PATHS[event] || '/billetterie.html'));
+  params.append('cancel_url', origin + (CANCEL_PATHS[event] || '/'));
   params.append('metadata[event]', event);
   params.append('metadata[optionType]', optionType);
   params.append('metadata[optionLabel]', optionLabel);
