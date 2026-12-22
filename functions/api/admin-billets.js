@@ -4,8 +4,8 @@
 // Protégé par une clé secrète (variable d'environnement ADMIN_KEY).
 
 const EVENT_CAPACITY = {
-  'evenement-1': 40,
-  'evenement-2': 70,
+  'evenement-1': 60,
+  'evenement-2': 60,
   'evenement-3': 40,
 };
 

@@ -12,8 +12,8 @@ const EVENT_TITLES = {
 // Les packs (pack3/pack5) sont des crédits pour de futures soirées, pas des
 // places réservées pour cette date précise : ils ne comptent pas dans ce quota.
 const EVENT_CAPACITY = {
-  'evenement-1': 40,
-  'evenement-2': 70,
+  'evenement-1': 60,
+  'evenement-2': 60,
   'evenement-3': 40,
 };
 
