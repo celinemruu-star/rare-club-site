@@ -742,6 +742,11 @@
 
   var ICON_HEART = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-10-9.3C.3 7.8 2 4.5 5.3 4c2.1-.3 4 .7 5.2 2.6C11.7 4.7 13.6 3.7 15.7 4c3.3.5 5 3.8 3.3 7.2-2.5 4.7-10 9.3-10 9.3z"/></svg>';
 
+  // Empêche de couper un mot à trait d'union ("explore-t-on") en fin de ligne.
+  function keepHyphens(t){
+    return t.replace(/\S+-\S+/g, '<span style="white-space:nowrap">$&</span>');
+  }
+
   var STAMP_HTML = '<div class="stamp"><span class="fr">Complet</span><span class="en">Sold out</span></div>';
   function waitlistButtonHtml(ev){
     return '<a class="ticket-btn" style="opacity:1;" href="' + waitlistUrlFor(ev) + '" target="_blank" rel="noopener"><span class="fr">Rejoindre la liste d\'attente</span><span class="en">Join the waitlist</span></a>';
@@ -776,7 +781,7 @@
 
     var bodyHtml =
       '<div class="poster-body">' +
-        '<h3><span class="fr">' + ev.titreFr + '</span><span class="en">' + ev.titreEn + '</span></h3>' +
+        '<h3><span class="fr">' + keepHyphens(ev.titreFr) + '</span><span class="en">' + ev.titreEn + '</span></h3>' +
         guestHtml +
         detailsHtml +
         '<div class="meta">' +
@@ -806,22 +811,20 @@
     })
     .catch(function(){});
 
-  /* Les titres longs doivent toujours tenir sur 2 lignes : si le texte
-     déborde sur une 3e ligne à la taille normale, on réduit juste ce
-     titre-là jusqu'à ce qu'il tienne, sans toucher aux titres courts. */
+  /* Les titres doivent toujours tenir sur 2 lignes et avoir tous la même taille :
+     on cherche la taille qui convient au titre le plus long, puis on l'applique à tous. */
   function fitTitlesTwoLines(){
-    document.querySelectorAll('.poster h3').forEach(function(h3){
-      h3.style.fontSize = '';
-      var size = parseFloat(getComputedStyle(h3).fontSize);
-      var lineHeight = parseFloat(getComputedStyle(h3).lineHeight);
-      var guard = 0;
-      while (h3.getBoundingClientRect().height > lineHeight * 2 + 1 && size > 14 && guard < 20) {
-        size -= 0.5;
-        h3.style.fontSize = size + 'px';
-        lineHeight = parseFloat(getComputedStyle(h3).lineHeight);
-        guard++;
-      }
-    });
+    var titles = Array.prototype.slice.call(document.querySelectorAll('.poster h3'));
+    titles.forEach(function(h3){ h3.style.fontSize = ''; });
+    if (!titles.length) return;
+    var size = parseFloat(getComputedStyle(titles[0]).fontSize);
+    function tooTall(h3){
+      return h3.getBoundingClientRect().height > parseFloat(getComputedStyle(h3).lineHeight) * 2 + 1;
+    }
+    while (size > 14 && titles.some(tooTall)) {
+      size -= 0.5;
+      titles.forEach(function(h3){ h3.style.fontSize = size + 'px'; });
+    }
   }
   fitTitlesTwoLines();
   var fitResizeTimer;

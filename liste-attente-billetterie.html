@@ -134,7 +134,7 @@
   var eventSlug = params.get('event') || 'evenement-1';
   var ev = EVENTS[eventSlug] || EVENTS['evenement-1'];
 
-  document.getElementById('eventTitle').textContent = ev.title;
+  document.getElementById('eventTitle').innerHTML = ev.title.replace(/\S+-\S+/g, '<span style="white-space:nowrap">$&</span>');
   document.getElementById('eventMeta').textContent = ev.meta;
 
   document.getElementById('waitlistForm').addEventListener('submit', function(e){
