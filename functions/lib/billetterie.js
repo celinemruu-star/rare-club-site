@@ -17,7 +17,7 @@ function options(single, duo) {
 
 export const EVENTS = {
   'evenement-1': {
-    title: "Quelles sont les dernières découvertes dans l'espace ?",
+    title: "Comment explore-t-on la vie extraterrestre ?",
     capacity: 60,
     options: { single: { label: 'Billet unique', price: 6, places: 1 } },
   },

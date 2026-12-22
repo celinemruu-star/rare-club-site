@@ -3,7 +3,7 @@
 // et envoie une notification par email à RARE Club (pas à la personne inscrite).
 
 const EVENT_TITLES = {
-  'evenement-1': "Quelles sont les dernières découvertes dans l'espace ?",
+  'evenement-1': "Comment explore-t-on la vie extraterrestre ?",
   'evenement-2': "Comment les profilers du FBI entrent dans la tête d'un tueur ?",
   'evenement-3': "Quelqu'un qui a vu ce qu'on ne voit jamais.",
 };

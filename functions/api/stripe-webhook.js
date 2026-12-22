@@ -4,7 +4,7 @@
 
 const EVENT_INFO = {
   'evenement-1': {
-    title: "Quelles sont les dernières découvertes dans l'espace ?",
+    title: "Comment explore-t-on la vie extraterrestre ?",
     date: 'Mardi 12 janvier 2027 · 19h00',
     lieu: 'Washbar, Bordeaux',
   },
