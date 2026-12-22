@@ -221,13 +221,13 @@
   <div class="tab-panel active" id="panel-buy">
 
     <div class="options" id="optionList">
-      <div class="option selected" data-opt="single" data-price="8" data-label="Billet unique">
+      <div class="option selected" data-opt="single" data-price="6" data-label="Billet unique">
         <div class="opt-left"><div class="radio"></div><div><p class="opt-title">Billet unique</p></div></div>
-        <div class="opt-price">8€</div>
+        <div class="opt-price">6€</div>
       </div>
-      <div class="option" data-opt="duo" data-price="14" data-label="Je viens accompagné(e)">
-        <div class="opt-left"><div class="radio"></div><div><p class="opt-title">Je viens accompagné(e)</p><p class="opt-sub">2 billets · soit 7€ le billet</p></div></div>
-        <div class="opt-price">14€</div>
+      <div class="option" data-opt="duo" data-price="12" data-label="Je viens accompagné(e)">
+        <div class="opt-left"><div class="radio"></div><div><p class="opt-title">Je viens accompagné(e)</p><p class="opt-sub">2 billets · soit 6€ le billet</p></div></div>
+        <div class="opt-price">12€</div>
       </div>
       <div class="option" data-opt="pack3" data-price="42" data-label="Pack nominatif de 3 soirées">
         <div class="opt-left"><div class="radio"></div><div><p class="opt-title">Pack nominatif de 3 soirées</p><p class="opt-sub">Soit 14€ le billet · valable 6 mois · place garantie jusqu'à 7 jours avant l'évènement</p></div></div>
@@ -261,7 +261,7 @@
 
       <button class="pay-btn" type="button" id="buyBtn">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-        Continuer vers le paiement — <span id="buyPrice">8€</span>
+        Continuer vers le paiement — <span id="buyPrice">6€</span>
       </button>
       <p class="secure-note">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
@@ -360,7 +360,7 @@
   });
 
   // ---- ticket options ----
-  var selected = { opt: 'single', price: 8, label: 'Billet unique' };
+  var selected = { opt: 'single', price: 6, label: 'Billet unique' };
   document.querySelectorAll('.option').forEach(function(opt){
     opt.addEventListener('click', function(){
       document.querySelectorAll('.option').forEach(function(o){ o.classList.remove('selected'); });
