@@ -3,6 +3,7 @@
 //   action "add"     : { event, prenom, nom, email, motif, quantity } — ajoute une réservation faite hors du site
 //   action "cancel"  : { id } — retire un billet du compte (sans remboursement, sans rien supprimer)
 //   action "restore" : { id } — remet un billet retiré, s'il reste de la place
+//   action "remove-waitlist" : { id } — supprime définitivement une inscription en liste d'attente
 
 import { EVENTS, TAKEN_SQL, holdCutoff, insertIfRoom, newId, json } from '../lib/billetterie.js';
 
@@ -51,6 +52,11 @@ export async function onRequestPost(context) {
       `UPDATE billets SET status = 'paid' WHERE id = ? AND status = 'cancelled' AND ${TAKEN_SQL} + ? <= ?`
     ).bind(b.id, b.event_slug, holdCutoff(), b.quantity, EVENTS[b.event_slug].capacity).run();
     return res.meta.changes ? json({ ok: true }) : json({ error: 'complet' }, 409);
+  }
+
+  if (body.action === 'remove-waitlist') {
+    const res = await env.DB.prepare('DELETE FROM liste_attente_billets WHERE id = ?').bind(String(body.id || '')).run();
+    return res.meta.changes ? json({ ok: true }) : json({ error: 'not_found' }, 404);
   }
 
   return json({ error: 'action_unknown' }, 400);

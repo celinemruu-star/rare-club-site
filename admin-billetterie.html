@@ -204,6 +204,14 @@
           '<div class="name"><span class="waitnum">' + (i + 1) + '</span>' + esc(w.prenom + ' ' + w.nom) + '</div>' +
           '<div class="sub2">' + esc(w.email + (w.tel ? ' · ' + w.tel : '')) + '</div>' +
         '</div>';
+      var remove = document.createElement('button');
+      remove.className = 'checkin-btn';
+      remove.textContent = 'Retirer';
+      remove.onclick = function(){
+        if (!confirm('Retirer ' + w.prenom + ' ' + w.nom + ' (' + w.email + ") de la liste d'attente ? C'est définitif.")) return;
+        places({ action: 'remove-waitlist', id: w.id });
+      };
+      row.appendChild(remove);
       wl.appendChild(row);
     });
   }
