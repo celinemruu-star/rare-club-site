@@ -28,7 +28,7 @@ export const EVENTS = {
   },
   'evenement-3': {
     title: "Quelqu'un qui a vu ce qu'on ne voit jamais.",
-    capacity: 40,
+    capacity: 60,
     options: options(19, 34),
   },
 };

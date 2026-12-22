@@ -497,16 +497,16 @@
 
     <div class="legal-panel" data-panel="cgv">
       <h2><span class="fr">Conditions générales de vente</span><span class="en">Terms of sale</span></h2>
-      <p><span class="fr">Dernière mise à jour : octobre 2026.</span><span class="en">Last updated: October 2026.</span></p>
+      <p><span class="fr">Dernière mise à jour : décembre 2026.</span><span class="en">Last updated: December 2026.</span></p>
 
       <h4><span class="fr">1. Qui organise les soirées</span><span class="en">1. Who organizes the evenings</span></h4>
       <p><span class="fr">RARE Club est un événement organisé par Céline Moreau, à Bordeaux. Les soirées ont lieu dans un bar partenaire, chaque mardi, dans la limite des places disponibles.</span><span class="en">RARE Club is an event organized by Céline Moreau, in Bordeaux. Evenings take place in a partner bar, every Tuesday, within the limit of available seats.</span></p>
 
       <h4><span class="fr">2. Billets</span><span class="en">2. Tickets</span></h4>
-      <p><span class="fr">Les billets sont vendus via la billetterie en ligne HelloAsso. L'achat d'un billet donne accès à une soirée, à une date et une heure précises. Le nombre de places est limité ; une fois complet, l'événement passe en liste d'attente.</span><span class="en">Tickets are sold via the HelloAsso online ticketing platform. Buying a ticket gives access to one evening, at a set date and time. The number of seats is limited; once sold out, the event moves to a waitlist.</span></p>
+      <p><span class="fr">Les billets sont vendus en ligne sur rareclub.fr. L'achat d'un billet donne accès à une soirée, à une date et une heure précises. Le nombre de places est limité ; une fois complet, l'événement passe en liste d'attente.</span><span class="en">Tickets are sold online at rareclub.fr. Buying a ticket gives access to one evening, at a set date and time. The number of seats is limited; once sold out, the event moves to a waitlist.</span></p>
 
       <h4><span class="fr">3. Prix et paiement</span><span class="en">3. Price and payment</span></h4>
-      <p><span class="fr">Le prix du billet est indiqué avant le paiement. Le règlement est sécurisé et géré directement par HelloAsso ; RARE Club ne reçoit ni ne stocke aucune donnée bancaire.</span><span class="en">The ticket price is shown before payment. Payment is secure and handled directly by HelloAsso; RARE Club never receives or stores any banking details.</span></p>
+      <p><span class="fr">Le prix du billet est indiqué avant le paiement. Le règlement est sécurisé et géré directement par Stripe ; RARE Club ne reçoit ni ne stocke aucune donnée bancaire.</span><span class="en">The ticket price is shown before payment. Payment is secure and handled directly by Stripe; RARE Club never receives or stores any banking details.</span></p>
 
       <h4><span class="fr">4. Annulation et remboursement</span><span class="en">4. Cancellation and refunds</span></h4>
       <p><span class="fr">Tu peux annuler ta place jusqu'à 48h avant la soirée pour un remboursement intégral. Passé ce délai, le billet n'est plus remboursable, mais il peut être transféré à une autre personne — écris-nous pour l'organiser. Voir la rubrique « Annuler ma place » ci-dessous.</span><span class="en">You can cancel your booking up to 48h before the evening for a full refund. After that, the ticket is non-refundable but can be transferred to someone else — write to us to arrange it. See "Cancel my booking" below.</span></p>
@@ -517,7 +517,7 @@
 
     <div class="legal-panel" data-panel="privacy">
       <h2><span class="fr">Confidentialité</span><span class="en">Privacy policy</span></h2>
-      <p><span class="fr">Dernière mise à jour : octobre 2026.</span><span class="en">Last updated: October 2026.</span></p>
+      <p><span class="fr">Dernière mise à jour : décembre 2026.</span><span class="en">Last updated: December 2026.</span></p>
 
       <h4><span class="fr">Quelles données on collecte</span><span class="en">What data we collect</span></h4>
       <p><span class="fr">Quand tu t'inscris à la newsletter, à la liste d'attente ou que tu achètes un billet, on collecte : prénom, nom, email et parfois numéro de téléphone. C'est tout.</span><span class="en">When you sign up for the newsletter, the waitlist, or buy a ticket, we collect: first name, last name, email, and sometimes phone number. That's it.</span></p>
@@ -531,7 +531,7 @@
       <p><span class="fr">On ne vend ni ne partage jamais tes données avec un tiers à des fins commerciales.</span><span class="en">We never sell or share your data with a third party for commercial purposes.</span></p>
 
       <h4><span class="fr">Qui y a accès</span><span class="en">Who has access</span></h4>
-      <p><span class="fr">Seule l'équipe RARE Club. Le paiement des billets est géré par HelloAsso, qui a sa propre politique de confidentialité.</span><span class="en">Only the RARE Club team. Ticket payment is handled by HelloAsso, which has its own privacy policy.</span></p>
+      <p><span class="fr">Seule l'équipe RARE Club. Le paiement des billets est géré par Stripe, qui a sa propre politique de confidentialité.</span><span class="en">Only the RARE Club team. Ticket payment is handled by Stripe, which has its own privacy policy.</span></p>
 
       <h4><span class="fr">Tes droits</span><span class="en">Your rights</span></h4>
       <p><span class="fr">Conformément au RGPD, tu peux à tout moment demander l'accès, la correction ou la suppression de tes données en écrivant à <a class="inline" href="mailto:contact.rareclub@gmail.com">contact.rareclub@gmail.com</a>.</span><span class="en">In accordance with GDPR, you can request access to, correction of, or deletion of your data at any time by writing to <a class="inline" href="mailto:contact.rareclub@gmail.com">contact.rareclub@gmail.com</a>.</span></p>
@@ -681,12 +681,12 @@
   /* Un événement par mois. Pour en ajouter : copie un bloc {...} ci-dessous.
      Pour marquer complet : passe soldOut à true (le bouton billet est alors
      remplacé par "Complet" + "Rejoindre la liste d'attente").
-     ticketUrl : mets ton vrai lien HelloAsso par événement dès qu'il existe. */
+     ticketUrl : page de billetterie de la soirée. */
   var EVENTS = [
     {
       dateFr: "Mardi 12 janvier 2027", dateEn: "Tuesday, January 12, 2027",
-      heureFr: "19h00", heureEn: "7:00 PM",
-      startISO: "2027-01-12T19:00:00+01:00",
+      heureFr: "19h30", heureEn: "7:30 PM",
+      startISO: "2027-01-12T19:30:00+01:00",
       lieuFr: "Washbar, Bordeaux",
       lieuEn: "Washbar, Bordeaux",
       titreFr: "Comment explore-t-on la vie extraterrestre ?",
@@ -705,8 +705,8 @@
     },
     {
       dateFr: "Mardi 19 janvier 2027", dateEn: "Tuesday, January 19, 2027",
-      heureFr: "19h00", heureEn: "7:00 PM",
-      startISO: "2027-01-19T19:00:00+01:00",
+      heureFr: "19h30", heureEn: "7:30 PM",
+      startISO: "2027-01-19T19:30:00+01:00",
       lieuFr: "Bordeaux — adresse communiquée aux inscrit·e·s",
       lieuEn: "Bordeaux — address shared with registrants",
       titreFr: "Comment les profilers du FBI entrent dans la tête d'un tueur ?", titreEn: "How do FBI profilers get inside the mind of a killer?",
@@ -742,13 +742,18 @@
 
   var ICON_HEART = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-10-9.3C.3 7.8 2 4.5 5.3 4c2.1-.3 4 .7 5.2 2.6C11.7 4.7 13.6 3.7 15.7 4c3.3.5 5 3.8 3.3 7.2-2.5 4.7-10 9.3-10 9.3z"/></svg>';
 
+  var STAMP_HTML = '<div class="stamp"><span class="fr">Complet</span><span class="en">Sold out</span></div>';
+  function waitlistButtonHtml(ev){
+    return '<a class="ticket-btn" style="opacity:1;" href="' + waitlistUrlFor(ev) + '" target="_blank" rel="noopener"><span class="fr">Rejoindre la liste d\'attente</span><span class="en">Join the waitlist</span></a>';
+  }
+
   var grid = document.getElementById('posterGrid');
   EVENTS.forEach(function(ev, idx){
     var card = document.createElement('div');
     card.className = 'poster' + (ev.soldOut ? ' soldout' : '');
-    var stampHtml = ev.soldOut ? '<div class="stamp"><span class="fr">Complet</span><span class="en">Sold out</span></div>' : '';
+    var stampHtml = ev.soldOut ? STAMP_HTML : '';
     var buttonsHtml = ev.soldOut
-      ? '<a class="ticket-btn" style="opacity:1;" href="' + waitlistUrlFor(ev) + '" target="_blank" rel="noopener"><span class="fr">Rejoindre la liste d\'attente</span><span class="en">Join the waitlist</span></a>'
+      ? waitlistButtonHtml(ev)
       : '<a class="ticket-btn" href="' + ev.ticketUrl + '" target="_blank" rel="noopener"><span class="fr">Prendre un ticket</span><span class="en">Get a ticket</span></a>';
 
     var guestHtml = ev.mystery
@@ -784,7 +789,22 @@
 
     card.innerHTML = bannerHtml + bodyHtml + stampHtml;
     grid.appendChild(card);
+    ev.card = card;
   });
+
+  /* Une soirée passe toute seule en "Complet" dès que toutes ses places sont vendues. */
+  fetch('/api/disponibilites')
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      EVENTS.forEach(function(ev){
+        if (ev.soldOut || !d.complet || !d.complet[ev.eventSlug]) return;
+        ev.soldOut = true;
+        ev.card.classList.add('soldout');
+        ev.card.querySelector('.ticket-row').innerHTML = waitlistButtonHtml(ev);
+        ev.card.insertAdjacentHTML('beforeend', STAMP_HTML);
+      });
+    })
+    .catch(function(){});
 
   /* Les titres longs doivent toujours tenir sur 2 lignes : si le texte
      déborde sur une 3e ligne à la taille normale, on réduit juste ce

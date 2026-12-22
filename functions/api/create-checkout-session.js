@@ -45,6 +45,9 @@ export async function onRequestPost(context) {
   const params = new URLSearchParams();
   params.append('mode', 'payment');
   params.append('expires_at', String(Math.floor(Date.now() / 1000) + CHECKOUT_MINUTES * 60));
+  // Carte bancaire, Apple Pay et Google Pay seulement : le paiement est confirmé tout de suite,
+  // donc le billet n'est jamais envoyé avant d'avoir reçu l'argent.
+  params.append('payment_method_types[0]', 'card');
   params.append('customer_email', email);
   params.append('line_items[0][quantity]', '1');
   params.append('line_items[0][price_data][currency]', 'eur');

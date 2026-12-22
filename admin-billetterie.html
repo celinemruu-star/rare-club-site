@@ -110,7 +110,7 @@
         document.getElementById('keyScreen').style.display = 'none';
         document.getElementById('app').style.display = 'block';
         document.getElementById('eventTitle').textContent = EVENT_TITLES[event] || event;
-        render();
+        render(document.getElementById('search').value);
       })
       .catch(function(){
         document.getElementById('keyErr').style.display = 'block';
@@ -250,6 +250,11 @@
         render(document.getElementById('search').value);
       });
   }
+
+  // Mise à jour automatique toutes les 20 secondes, une fois connecté.
+  setInterval(function(){
+    if (document.getElementById('app').style.display === 'block' && !document.hidden) loadList();
+  }, 20000);
 
   document.getElementById('search').addEventListener('input', function(e){
     render(e.target.value);

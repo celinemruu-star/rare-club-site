@@ -5,17 +5,17 @@
 const EVENT_INFO = {
   'evenement-1': {
     title: "Comment explore-t-on la vie extraterrestre ?",
-    date: 'Mardi 12 janvier 2027 · 19h00',
+    date: 'Mardi 12 janvier 2027 · 19h30',
     lieu: 'Washbar, Bordeaux',
   },
   'evenement-2': {
     title: "Comment les profilers du FBI entrent dans la tête d'un tueur ?",
-    date: 'Mardi 19 janvier 2027 · 19h00',
+    date: 'Mardi 19 janvier 2027 · 19h30',
     lieu: 'Bordeaux — adresse communiquée par email dans les prochains jours',
   },
   'evenement-3': {
     title: "Quelqu'un qui a vu ce qu'on ne voit jamais.",
-    date: 'Mardi 26 janvier 2027 · 19h00',
+    date: 'Mardi 26 janvier 2027 · 19h30',
     lieu: 'Bordeaux — adresse communiquée par email',
   },
 };
