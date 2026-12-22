@@ -1,0 +1,3 @@
+# Copie technique du site chez Cloudflare : ne doit pas concurrencer rareclub.fr dans Google
+https://rare-club-site.pages.dev/*
+  X-Robots-Tag: noindex

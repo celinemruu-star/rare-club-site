@@ -13,11 +13,61 @@
 <meta property="og:url" content="https://rareclub.fr/">
 <meta property="og:title" content="RARE Club — Conférences-interviews à Bordeaux, tous les mardis">
 <meta property="og:description" content="Chaque mardi à Bordeaux : une heure d'interview face à un profil rare (espion, astrophysicien, exorciste...), suivie d'un verre entre curieux.">
-<meta property="og:image" content="https://rareclub.fr/favicon.png">
+<meta property="og:image" content="https://rareclub.fr/img/partage-rare-club.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RARE Club — Conférences-interviews à Bordeaux">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="RARE Club — Conférences-interviews à Bordeaux, tous les mardis">
 <meta name="twitter:description" content="Chaque mardi à Bordeaux : une heure d'interview face à un profil rare, suivie d'un verre entre curieux.">
-<meta name="twitter:image" content="https://rareclub.fr/favicon.png">
+<meta name="twitter:image" content="https://rareclub.fr/img/partage-rare-club.jpg">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://rareclub.fr/#website",
+   "name": "RARE Club",
+   "alternateName": [
+    "RARE Club Bordeaux",
+    "rareclub.fr"
+   ],
+   "url": "https://rareclub.fr/",
+   "inLanguage": "fr",
+   "publisher": {
+    "@id": "https://rareclub.fr/#organization"
+   }
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://rareclub.fr/#organization",
+   "name": "RARE Club",
+   "alternateName": [
+    "RARE Club Bordeaux",
+    "rareclubfr"
+   ],
+   "url": "https://rareclub.fr/",
+   "logo": "https://rareclub.fr/favicon.png",
+   "description": "Conférences-interviews à Bordeaux : chaque mardi, une heure d'interview face à un profil rare, suivie d'un verre entre curieux.",
+   "email": "contact.rareclub@gmail.com",
+   "founder": {
+    "@type": "Person",
+    "name": "Céline Moreau",
+    "jobTitle": "Journaliste TV"
+   },
+   "areaServed": {
+    "@type": "City",
+    "name": "Bordeaux"
+   },
+   "sameAs": [
+    "https://www.instagram.com/rareclubfr/",
+    "https://www.tiktok.com/@rareclubfr"
+   ]
+  }
+ ]
+}
+</script>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
 
@@ -368,7 +418,7 @@
     <span class="en">Every Tuesday · Bordeaux</span>
   </div>
   <div class="cta-row">
-    <a class="cta" href="/inscription.html" target="_blank" rel="noopener">
+    <a class="cta" href="/inscription" target="_blank" rel="noopener">
       <span class="fr">Être prévenu·e des soirées</span><span class="en">Get notified of upcoming evenings</span>
     </a>
     <a class="cta ghost" href="#events">
@@ -381,7 +431,18 @@
 
   <section id="events">
     <p class="eyebrow"><span class="fr">Événements à venir — tous les mardis</span><span class="en">Upcoming events — every Tuesday</span></p>
-    <div class="poster-grid" id="posterGrid"></div>
+    <!-- Version simple des soirées, lue par les moteurs de recherche et les IA qui n'exécutent pas
+         le script. Remplacée à l'affichage par les cartes du tableau EVENTS : tenir les deux à jour. -->
+    <div class="poster-grid" id="posterGrid">
+      <div>
+        <h3>Comment explore-t-on la vie extraterrestre ?</h3>
+        <p>Avec Franck Selsis, directeur de recherche CNRS au laboratoire d'astrophysique de Bordeaux. Mardi 12 janvier 2027 à 19h30, Washbar, Bordeaux. <a href="/billetterie-evenement-1">Prendre un ticket</a></p>
+      </div>
+      <div>
+        <h3>Comment les profilers du FBI entrent dans la tête d'un tueur ?</h3>
+        <p>Avec Choura Sayed, ancienne profileuse du FBI. Mardi 19 janvier 2027 à 19h30, Bordeaux. <a href="/billetterie-evenement-2">Prendre un ticket</a></p>
+      </div>
+    </div>
     <p class="taste-label"><span class="fr">Pour te donner une idée du genre de profils :</span><span class="en">To give you an idea of the kind of profiles:</span></p>
     <div class="pills">
       <span><span class="fr">Ancien espion</span><span class="en">Former spy</span></span><span><span class="fr">Exorciste</span><span class="en">Exorcist</span></span><span><span class="fr">Astrophysicien</span><span class="en">Astrophysicist</span></span><span><span class="fr">Survivant de catastrophe</span><span class="en">Disaster survivor</span></span>
@@ -453,6 +514,7 @@
   <section>
     <p class="eyebrow"><span class="fr">Questions fréquentes</span><span class="en">FAQ</span></p>
     <div class="faq">
+      <details><summary><span class="fr">RARE Club, c'est quoi ?</span><span class="en">What is RARE Club?</span></summary><p><span class="fr">Des conférences-interviews dans un bar à Bordeaux. Chaque mardi à 19h30, une personne au parcours rare (astrophysicien, ex-profileuse du FBI…) répond aux questions d'une journaliste, puis aux tiennes, et la soirée continue autour d'un verre.</span><span class="en">Live interviews in a bar in Bordeaux. Every Tuesday at 7:30 PM, someone with a rare story (astrophysicist, former FBI profiler…) answers a journalist's questions, then yours, and the evening continues over a drink.</span></p></details>
       <details><summary><span class="fr">Où et quand ?</span><span class="en">Where and when?</span></summary><p><span class="fr">Tous les mardis, dans un bar à Bordeaux.</span><span class="en">Every Tuesday, in a bar in Bordeaux.</span></p></details>
       <details><summary><span class="fr">Seul·e ou accompagné·e ?</span><span class="en">Alone or with someone?</span></summary><p><span class="fr">Les deux : on vient pour rencontrer d'autres curieux.</span><span class="en">Either works: it's a good place to meet other curious people.</span></p></details>
       <details><summary><span class="fr">Qui anime ?</span><span class="en">Who hosts it?</span></summary><p>Céline Moreau, <span class="fr">journaliste TV.</span><span class="en">TV journalist.</span></p></details>
@@ -700,8 +762,10 @@
       descFr: "Astrophysicien au CNRS, spécialiste des exoplanètes. Il a participé à la première détection d'une molécule dans l'atmosphère d'une exoplanète, à la découverte de Kepler-186 f, et à l'étude des sept planètes de Trappist-1. Lauréat d'une bourse ERC et du prix Chercheur de l'année en Aquitaine, il travaille aujourd'hui sur la mission Ariel de l'ESA.",
       descEn: "A CNRS astrophysicist specializing in exoplanets. He took part in the first-ever detection of a molecule in an exoplanet's atmosphere, the discovery of Kepler-186f, and the study of the seven TRAPPIST-1 planets. An ERC grant recipient and Aquitaine Researcher of the Year, he now works on ESA's Ariel mission.",
       soldOut: false,
-      ticketUrl: "/billetterie-evenement-1.html",
-      eventSlug: "evenement-1"
+      ticketUrl: "/billetterie-evenement-1",
+      eventSlug: "evenement-1",
+      lieuSchema: "Washbar",
+      prix: 6
     },
     {
       dateFr: "Mardi 19 janvier 2027", dateEn: "Tuesday, January 19, 2027",
@@ -720,8 +784,9 @@
       descFr: "Description à venir.",
       descEn: "Description coming soon.",
       soldOut: false,
-      ticketUrl: "/billetterie-evenement-2.html",
-      eventSlug: "evenement-2"
+      ticketUrl: "/billetterie-evenement-2",
+      eventSlug: "evenement-2",
+      prix: 17
     }
   ];
 
@@ -753,6 +818,7 @@
   }
 
   var grid = document.getElementById('posterGrid');
+  grid.innerHTML = '';
   EVENTS.forEach(function(ev, idx){
     var card = document.createElement('div');
     card.className = 'poster' + (ev.soldOut ? ' soldout' : '');
@@ -853,41 +919,34 @@
   function absoluteUrl(url){
     return /^(https?:|mailto:)/i.test(url) ? url : "https://rareclub.fr" + url;
   }
-  var organizationLd = {
-    "@type": "Organization",
-    "@id": "https://rareclub.fr/#organization",
-    "name": "RARE Club",
-    "url": "https://rareclub.fr/",
-    "logo": "https://rareclub.fr/favicon.png",
-    "description": "Chaque mardi à Bordeaux : une heure d'interview face à un profil rare, suivie d'un verre entre curieux.",
-    "sameAs": [
-      "https://www.instagram.com/rareclubfr"
-    ]
-  };
   var eventsLd = EVENTS.map(function(ev){
     var node = {
       "@type": "Event",
       "name": ev.titreFr,
       "startDate": ev.startISO,
       "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-      "eventStatus": ev.soldOut ? "https://schema.org/EventScheduled" : "https://schema.org/EventScheduled",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "image": absoluteUrl("/" + ev.bannerImg),
       "location": {
         "@type": "Place",
-        "name": "RARE Club Bordeaux",
+        "name": ev.lieuSchema || "RARE Club Bordeaux",
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "Bordeaux",
           "addressCountry": "FR"
         }
       },
-      "description": ev.descFr,
+      "description": ev.titreFr + " Avec " + ev.guestName + ", " + ev.guestRoleFr + ".",
       "organizer": {
         "@type": "Organization",
+        "@id": "https://rareclub.fr/#organization",
         "name": "RARE Club",
         "url": "https://rareclub.fr/"
       },
       "offers": {
         "@type": "Offer",
+        "price": ev.prix,
+        "priceCurrency": "EUR",
         "url": absoluteUrl(ev.soldOut ? waitlistUrlFor(ev) : ev.ticketUrl),
         "availability": ev.soldOut ? "https://schema.org/SoldOut" : "https://schema.org/InStock"
       }
@@ -901,7 +960,7 @@
   ldScript.type = 'application/ld+json';
   ldScript.textContent = JSON.stringify({
     "@context": "https://schema.org",
-    "@graph": [organizationLd].concat(eventsLd)
+    "@graph": eventsLd
   });
   document.head.appendChild(ldScript);
 </script>
