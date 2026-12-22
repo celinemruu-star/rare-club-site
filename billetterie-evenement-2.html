@@ -247,6 +247,7 @@
         <div class="field"><label for="fNom">Nom</label><input id="fNom" type="text" placeholder="Nom" required></div>
       </div>
       <div class="field"><label for="fEmail">Adresse email</label><input id="fEmail" type="email" placeholder="Adresse email" required></div>
+      <div class="field"><label for="fTel">Numéro de téléphone</label><input id="fTel" type="tel" autocomplete="tel" placeholder="06 12 34 56 78" required></div>
       <div class="field">
         <label for="fFrom">Comment nous as-tu connu ?</label>
         <select id="fFrom">
@@ -387,7 +388,9 @@
     var prenom = document.getElementById('fPrenom').value.trim();
     var nom = document.getElementById('fNom').value.trim();
     var email = document.getElementById('fEmail').value.trim();
+    var tel = document.getElementById('fTel').value.trim();
     if (!validCoords(prenom, nom, email)) return;
+    if (tel.replace(/\D/g, '').length < 9) { alert('Merci d\'indiquer un numéro de téléphone valide.'); return; }
 
     var btn = document.getElementById('buyBtn');
     btn.disabled = true;
@@ -404,6 +407,8 @@
         prenom: prenom,
         nom: nom,
         email: email,
+        tel: tel,
+        source: document.getElementById('fFrom').value,
       }),
     })
       .then(function(r){ return r.json(); })

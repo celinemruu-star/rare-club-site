@@ -1,6 +1,6 @@
 // Cloudflare Pages Function — POST /api/admin-places
 // Body : { key, action, ... }
-//   action "add"     : { event, prenom, nom, email, motif, quantity } — ajoute une réservation faite hors du site
+//   action "add"     : { event, prenom, nom, email, tel, motif, quantity } — ajoute une réservation faite hors du site
 //   action "cancel"  : { id } — retire un billet du compte (sans remboursement, sans rien supprimer)
 //   action "restore" : { id } — remet un billet retiré, s'il reste de la place
 //   action "remove-waitlist" : { id } — supprime définitivement une inscription en liste d'attente
@@ -28,13 +28,14 @@ export async function onRequestPost(context) {
     const prenom = String(body.prenom || '').trim();
     const nom = String(body.nom || '').trim();
     const email = String(body.email || '').trim();
+    const tel = String(body.tel || '').trim().slice(0, 40);
     const quantity = Number(body.quantity);
     if (!Object.hasOwn(EVENTS, event)) return json({ error: 'event_unknown' }, 400);
     if (!prenom || !nom || !MOTIFS.includes(body.motif) || (quantity !== 1 && quantity !== 2)) {
       return json({ error: 'missing_fields' }, 400);
     }
     const added = await insertIfRoom(env.DB, {
-      id: newId(), event, prenom, nom, email, quantity,
+      id: newId(), event, prenom, nom, email, tel, quantity,
       optionType: 'manuel', optionLabel: body.motif, amountCents: 0, status: 'paid',
     });
     return added ? json({ ok: true }) : json({ error: 'complet' }, 409);

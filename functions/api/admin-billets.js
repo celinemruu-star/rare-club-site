@@ -18,7 +18,7 @@ export async function onRequestGet(context) {
   if (!event) return json({ error: 'missing_event' }, 400);
 
   const billets = await env.DB.prepare(
-    `SELECT id, prenom, nom, email, option_type, option_label, quantity, amount_cents, status, checked_in, created_at
+    `SELECT id, prenom, nom, email, tel, source, option_type, option_label, quantity, amount_cents, status, checked_in, created_at
      FROM billets WHERE event_slug = ? AND status != 'pending' ORDER BY created_at ASC`
   ).bind(event).all();
 

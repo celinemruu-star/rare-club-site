@@ -36,7 +36,7 @@
   .tag{display:inline-block; white-space:nowrap;}
   #addForm{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
   #addForm input, #addForm select{width:100%; padding:11px 14px; font-size:14px; border-radius:8px; border:1px solid var(--line); background:var(--wine-soft); color:var(--cream);}
-  #addForm #addEmail, #addForm button, #addForm p{grid-column:1 / -1;}
+  #addForm button, #addForm p{grid-column:1 / -1;}
   .err{color:#e9a3a3; font-size:12px; margin-top:8px;}
   .empty{font-size:12.5px; color:var(--rose-dim); padding:14px 0;}
   .waitnum{display:inline-block; width:20px; height:20px; line-height:20px; text-align:center; border-radius:999px; background:var(--champagne); color:var(--wine); font-size:11px; font-weight:700; margin-right:8px;}
@@ -68,6 +68,8 @@
     <div class="stat"><b id="statWaitlist">0</b>liste d'attente</div>
   </div>
 
+  <div id="sources" class="sub"></div>
+
   <h2>Billets</h2>
   <input type="text" id="search" placeholder="Rechercher un nom…">
   <div id="list"></div>
@@ -77,6 +79,7 @@
     <input type="text" id="addPrenom" placeholder="Prénom" required>
     <input type="text" id="addNom" placeholder="Nom" required>
     <input type="text" id="addEmail" placeholder="Email">
+    <input type="tel" id="addTel" placeholder="Téléphone">
     <select id="addMotif"><option>Pack</option><option>Bon cadeau</option><option>Invité</option></select>
     <select id="addQuantity"><option value="1">1 place</option><option value="2">2 places</option></select>
     <button class="refresh-btn" type="submit">Ajouter</button>
@@ -87,6 +90,7 @@
   <div id="waitlist"></div>
 
   <button class="refresh-btn" style="margin-top:18px;" onclick="loadList()">Rafraîchir</button>
+  <button class="refresh-btn" style="margin-top:10px;" onclick="downloadCsv()">Télécharger les contacts (Excel)</button>
 </div>
 
 <script>
@@ -124,6 +128,42 @@
     });
   }
 
+  function contactLine(p){
+    return [p.email, p.tel, p.source ? 'via ' + p.source : ''].filter(Boolean).map(function(v){ return esc(v) + ' · '; }).join('');
+  }
+
+  // Bilan "comment nous as-tu connu ?" : acheteurs et liste d'attente de la soirée choisie.
+  function renderSources(){
+    var counts = {};
+    (DATA.billets || []).filter(function(b){ return b.status === 'paid' && b.option_type !== 'manuel'; }).concat(DATA.waitlist || []).forEach(function(p){
+      var s = p.source || 'Sans réponse';
+      counts[s] = (counts[s] || 0) + 1;
+    });
+    var parts = Object.keys(counts).sort(function(a, b){ return counts[b] - counts[a]; }).map(function(s){ return s + ' ' + counts[s]; });
+    document.getElementById('sources').textContent = parts.length ? 'Connu via : ' + parts.join(' · ') : '';
+  }
+
+  function downloadCsv(){
+    // Un texte qui commence par = + - @ serait exécuté comme une formule par Excel : on le neutralise.
+    function cell(v){
+      v = String(v == null ? '' : v);
+      if (/^[=+\-@\t\r]/.test(v)) v = "'" + v;
+      return '"' + v.replace(/"/g, '""') + '"';
+    }
+    var rows = [['Liste', 'Prénom', 'Nom', 'Email', 'Téléphone', 'Connu via', 'Billet', 'Places', 'Montant', 'Date']];
+    (DATA.billets || []).filter(function(b){ return b.status === 'paid'; }).forEach(function(b){
+      rows.push(['Billet', b.prenom, b.nom, b.email, b.tel, b.source, b.option_label, b.quantity, (b.amount_cents / 100).toFixed(2).replace('.', ','), b.created_at.slice(0, 10)]);
+    });
+    (DATA.waitlist || []).forEach(function(w){
+      rows.push(["Liste d'attente", w.prenom, w.nom, w.email, w.tel, w.source, '', '', '', w.created_at.slice(0, 10)]);
+    });
+    var csv = '\ufeff' + rows.map(function(r){ return r.map(cell).join(';'); }).join('\r\n');
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    a.download = 'rareclub-' + document.getElementById('eventSelect').value + '.csv';
+    a.click();
+  }
+
   function optionTypeLabel(t){
     return { single: 'Solo', duo: 'Duo', pack3: 'Pack 3', pack5: 'Pack 5' }[t] || t;
   }
@@ -152,7 +192,7 @@
       row.innerHTML =
         '<div>' +
           '<div class="name">' + esc(b.prenom + ' ' + b.nom) + '<span class="tag">' + esc(b.option_type === 'manuel' ? b.option_label + (b.quantity > 1 ? ' ×' + b.quantity : '') : optionTypeLabel(b.option_type)) + '</span>' + (cancelled ? '<span class="tag">Retiré</span>' : '') + '</div>' +
-          '<div class="sub2">' + (b.email ? esc(b.email) + ' · ' : '') + (b.amount_cents/100).toFixed(2) + '€ · #' + esc(b.id) + '</div>' +
+          '<div class="sub2">' + contactLine(b) + (b.amount_cents/100).toFixed(2) + '€ · #' + esc(b.id) + '</div>' +
         '</div>';
 
       var btn = document.createElement('button');
@@ -184,6 +224,7 @@
     document.getElementById('statWaitlist').textContent = (DATA.waitlist || []).length;
 
     renderWaitlist();
+    renderSources();
   }
 
   function renderWaitlist(){
@@ -202,7 +243,7 @@
       row.innerHTML =
         '<div>' +
           '<div class="name"><span class="waitnum">' + (i + 1) + '</span>' + esc(w.prenom + ' ' + w.nom) + '</div>' +
-          '<div class="sub2">' + esc(w.email + (w.tel ? ' · ' + w.tel : '')) + '</div>' +
+          '<div class="sub2">' + contactLine(w).replace(/ · $/, '') + '</div>' +
         '</div>';
       var remove = document.createElement('button');
       remove.className = 'checkin-btn';
@@ -241,6 +282,7 @@
       prenom: document.getElementById('addPrenom').value,
       nom: document.getElementById('addNom').value,
       email: document.getElementById('addEmail').value,
+      tel: document.getElementById('addTel').value,
       motif: document.getElementById('addMotif').value,
       quantity: Number(document.getElementById('addQuantity').value)
     }).then(function(ok){ if (ok) e.target.reset(); });

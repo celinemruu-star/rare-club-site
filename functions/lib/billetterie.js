@@ -50,11 +50,11 @@ export const TAKEN_SQL = `(SELECT COALESCE(SUM(quantity), 0) FROM billets
 // dans la même requête : deux personnes ne peuvent pas prendre la même dernière place.
 export async function insertIfRoom(db, b) {
   const res = await db.prepare(
-    `INSERT INTO billets (id, event_slug, prenom, nom, email, option_type, option_label, quantity, amount_cents, stripe_session_id, status, checked_in, created_at)
-     SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, ?, 0, ?
+    `INSERT INTO billets (id, event_slug, prenom, nom, email, option_type, option_label, quantity, amount_cents, stripe_session_id, status, checked_in, created_at, tel, source)
+     SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, ?, 0, ?, ?, ?
      WHERE ${TAKEN_SQL} + ? <= ?`
   ).bind(
-    b.id, b.event, b.prenom, b.nom, b.email, b.optionType, b.optionLabel, b.quantity, b.amountCents, b.status, new Date().toISOString(),
+    b.id, b.event, b.prenom, b.nom, b.email, b.optionType, b.optionLabel, b.quantity, b.amountCents, b.status, new Date().toISOString(), b.tel || null, b.source || null,
     b.event, holdCutoff(), b.quantity, EVENTS[b.event].capacity
   ).run();
   return res.meta.changes === 1;

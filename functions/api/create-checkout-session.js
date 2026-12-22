@@ -18,6 +18,8 @@ export async function onRequestPost(context) {
   const prenom = String(data.prenom || '').trim();
   const nom = String(data.nom || '').trim();
   const email = String(data.email || '').trim();
+  const tel = String(data.tel || '').trim().slice(0, 40);
+  const source = String(data.source || '').trim().slice(0, 100);
   const optionType = String(data.optionType || '');
 
   if (!Object.hasOwn(EVENTS, event)) return json({ error: 'event_unknown' }, 400);
@@ -32,7 +34,7 @@ export async function onRequestPost(context) {
 
   const id = newId();
   const reserved = await insertIfRoom(env.DB, {
-    id, event, prenom, nom, email, optionType,
+    id, event, prenom, nom, email, tel, source, optionType,
     optionLabel: option.label,
     quantity: option.places,
     amountCents: option.price * 100,
@@ -61,6 +63,8 @@ export async function onRequestPost(context) {
   params.append('metadata[prenom]', prenom);
   params.append('metadata[nom]', nom);
   params.append('metadata[email]', email);
+  params.append('metadata[tel]', tel);
+  params.append('metadata[source]', source);
 
   let session;
   try {

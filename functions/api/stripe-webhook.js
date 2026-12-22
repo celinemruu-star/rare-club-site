@@ -48,6 +48,8 @@ export async function onRequestPost(context) {
   const prenom = meta.prenom;
   const nom = meta.nom;
   const email = meta.email;
+  const tel = meta.tel || '';
+  const source = meta.source || '';
   const amountCents = session.amount_total;
 
   const quantity = optionType === 'duo' ? 2 : 1;
@@ -71,9 +73,9 @@ export async function onRequestPost(context) {
     // Réservation expirée ou introuvable, mais la personne a payé : on enregistre quand même son billet.
     id = crypto.randomUUID().slice(0, 8).toUpperCase();
     await env.DB.prepare(
-      `INSERT INTO billets (id, event_slug, prenom, nom, email, option_type, option_label, quantity, amount_cents, stripe_session_id, status, checked_in, created_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'paid', 0, ?)`
-    ).bind(id, event, prenom, nom, email, optionType, optionLabel, quantity, amountCents, session.id, new Date().toISOString()).run();
+      `INSERT INTO billets (id, event_slug, prenom, nom, email, option_type, option_label, quantity, amount_cents, stripe_session_id, status, checked_in, created_at, tel, source)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'paid', 0, ?, ?, ?)`
+    ).bind(id, event, prenom, nom, email, optionType, optionLabel, quantity, amountCents, session.id, new Date().toISOString(), tel || null, source || null).run();
   }
 
   try {
@@ -84,7 +86,7 @@ export async function onRequestPost(context) {
   }
 
   try {
-    await notifyRareClub(env, { id, prenom, nom, email, event, optionType, optionLabel, quantity, amountCents });
+    await notifyRareClub(env, { id, prenom, nom, email, tel, source, event, optionType, optionLabel, quantity, amountCents });
   } catch (err) {
     // Idem : une notif ratée ne doit pas faire échouer le webhook.
   }
@@ -94,7 +96,7 @@ export async function onRequestPost(context) {
 
 const NOTIFY_EMAIL = 'contact.rareclub@gmail.com';
 
-async function notifyRareClub(env, { id, prenom, nom, email, event, optionType, optionLabel, quantity, amountCents }) {
+async function notifyRareClub(env, { id, prenom, nom, email, tel, source, event, optionType, optionLabel, quantity, amountCents }) {
   const ev = EVENT_INFO[event];
   const html = `
     <!doctype html>
@@ -106,6 +108,8 @@ async function notifyRareClub(env, { id, prenom, nom, email, event, optionType, 
         <strong>Prénom :</strong> ${escapeHtml(prenom)}<br>
         <strong>Nom :</strong> ${escapeHtml(nom)}<br>
         <strong>Email :</strong> ${escapeHtml(email)}<br>
+        <strong>Téléphone :</strong> ${escapeHtml(tel || '—')}<br>
+        <strong>Connu via :</strong> ${escapeHtml(source || '—')}<br>
         <strong>Option :</strong> ${escapeHtml(optionLabel)} (${escapeHtml(optionType)}, ${quantity} place${quantity > 1 ? 's' : ''})<br>
         <strong>Montant :</strong> ${(amountCents / 100).toFixed(2)}€
       </p>
