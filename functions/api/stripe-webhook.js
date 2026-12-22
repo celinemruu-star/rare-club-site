@@ -11,7 +11,7 @@ const EVENT_INFO = {
   'evenement-2': {
     title: "Comment les profilers du FBI entrent dans la tête d'un tueur ?",
     date: 'Mardi 19 janvier 2027 · 19h00',
-    lieu: 'Washbar, Bordeaux',
+    lieu: 'Bordeaux — adresse communiquée par email dans les prochains jours',
   },
   'evenement-3': {
     title: "Quelqu'un qui a vu ce qu'on ne voit jamais.",
