@@ -32,6 +32,11 @@
   .tag{font-size:10px; text-transform:uppercase; padding:2px 8px; border-radius:999px; margin-left:6px; background:rgba(217,184,114,0.2); color:var(--champagne);}
   .checkin-btn{font-size:11px; font-weight:600; text-transform:uppercase; padding:8px 14px; border-radius:999px; border:1px solid var(--line); background:transparent; color:var(--cream); cursor:pointer; white-space:nowrap;}
   .checkin-btn.done{background:var(--ok); color:var(--wine); border-color:var(--ok);}
+  .actions{display:flex; flex-direction:column; gap:6px; flex:none;}
+  .tag{display:inline-block; white-space:nowrap;}
+  #addForm{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+  #addForm input, #addForm select{width:100%; padding:11px 14px; font-size:14px; border-radius:8px; border:1px solid var(--line); background:var(--wine-soft); color:var(--cream);}
+  #addForm #addEmail, #addForm button, #addForm p{grid-column:1 / -1;}
   .err{color:#e9a3a3; font-size:12px; margin-top:8px;}
   .empty{font-size:12.5px; color:var(--rose-dim); padding:14px 0;}
   .waitnum{display:inline-block; width:20px; height:20px; line-height:20px; text-align:center; border-radius:999px; background:var(--champagne); color:var(--wine); font-size:11px; font-weight:700; margin-right:8px;}
@@ -58,7 +63,7 @@
   </select>
 
   <div class="stats">
-    <div class="stat"><b id="statSold">0 / 0</b>places vendues</div>
+    <div class="stat"><b id="statSold">0 / 0</b>places prises<span id="statPending"></span></div>
     <div class="stat"><b id="statPresent">0</b>présents</div>
     <div class="stat"><b id="statWaitlist">0</b>liste d'attente</div>
   </div>
@@ -66,6 +71,17 @@
   <h2>Billets</h2>
   <input type="text" id="search" placeholder="Rechercher un nom…">
   <div id="list"></div>
+
+  <h2>Ajouter une place (pack, bon cadeau, invité)</h2>
+  <form id="addForm">
+    <input type="text" id="addPrenom" placeholder="Prénom" required>
+    <input type="text" id="addNom" placeholder="Nom" required>
+    <input type="text" id="addEmail" placeholder="Email">
+    <select id="addMotif"><option>Pack</option><option>Bon cadeau</option><option>Invité</option></select>
+    <select id="addQuantity"><option value="1">1 place</option><option value="2">2 places</option></select>
+    <button class="refresh-btn" type="submit">Ajouter</button>
+    <p class="sub">La place est comptée dans le total. Aucun email n'est envoyé à la personne.</p>
+  </form>
 
   <h2>Liste d'attente (dans l'ordre d'inscription)</h2>
   <div id="waitlist"></div>
@@ -101,6 +117,13 @@
       });
   }
 
+  // Les noms et emails sont saisis par les visiteurs : on les neutralise avant de les afficher.
+  function esc(v){
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function(c){
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
   function optionTypeLabel(t){
     return { single: 'Solo', duo: 'Duo', pack3: 'Pack 3', pack5: 'Pack 5' }[t] || t;
   }
@@ -117,24 +140,37 @@
     }
 
     billets.forEach(function(b){
-      if (b.checked_in) present++;
+      var cancelled = b.status === 'cancelled';
+      if (b.checked_in && !cancelled) present++;
 
       var full = (b.prenom + ' ' + b.nom).toLowerCase();
       if (filter && full.indexOf(filter) === -1) return;
 
       var row = document.createElement('div');
-      row.className = 'row' + (b.checked_in ? ' checked' : '');
+      row.className = 'row' + (b.checked_in && !cancelled ? ' checked' : '');
+      if (cancelled) row.style.opacity = '0.45';
       row.innerHTML =
         '<div>' +
-          '<div class="name">' + b.prenom + ' ' + b.nom + '<span class="tag">' + optionTypeLabel(b.option_type) + '</span></div>' +
-          '<div class="sub2">' + b.email + ' · ' + (b.amount_cents/100).toFixed(2) + '€ · #' + b.id + '</div>' +
+          '<div class="name">' + esc(b.prenom + ' ' + b.nom) + '<span class="tag">' + esc(b.option_type === 'manuel' ? b.option_label + (b.quantity > 1 ? ' ×' + b.quantity : '') : optionTypeLabel(b.option_type)) + '</span>' + (cancelled ? '<span class="tag">Retiré</span>' : '') + '</div>' +
+          '<div class="sub2">' + (b.email ? esc(b.email) + ' · ' : '') + (b.amount_cents/100).toFixed(2) + '€ · #' + esc(b.id) + '</div>' +
         '</div>';
 
       var btn = document.createElement('button');
       btn.className = 'checkin-btn' + (b.checked_in ? ' done' : '');
       btn.textContent = b.checked_in ? '✓ Présent' : 'Marquer présent';
       btn.onclick = function(){ toggleCheckin(b, !b.checked_in); };
-      row.appendChild(btn);
+      var actions = document.createElement('div');
+      actions.className = 'actions';
+      if (!cancelled) actions.appendChild(btn);
+      var move = document.createElement('button');
+      move.className = 'checkin-btn';
+      move.textContent = cancelled ? 'Remettre' : 'Retirer';
+      move.onclick = function(){
+        if (!cancelled && !confirm('Retirer le billet de ' + b.prenom + ' ' + b.nom + ' ? Sa place sera libérée. Cela ne rembourse pas la personne.')) return;
+        places({ action: cancelled ? 'restore' : 'cancel', id: b.id });
+      };
+      actions.appendChild(move);
+      row.appendChild(actions);
       list.appendChild(row);
     });
 
@@ -143,6 +179,7 @@
     var soldEl = document.getElementById('statSold');
     soldEl.textContent = sold + ' / ' + capacity;
     soldEl.className = sold >= capacity ? 'capfull' : '';
+    document.getElementById('statPending').textContent = DATA.pending ? ' (+ ' + DATA.pending + ' en cours de paiement)' : '';
     document.getElementById('statPresent').textContent = present;
     document.getElementById('statWaitlist').textContent = (DATA.waitlist || []).length;
 
@@ -164,12 +201,42 @@
       row.className = 'row';
       row.innerHTML =
         '<div>' +
-          '<div class="name"><span class="waitnum">' + (i + 1) + '</span>' + w.prenom + ' ' + w.nom + '</div>' +
-          '<div class="sub2">' + w.email + (w.tel ? ' · ' + w.tel : '') + '</div>' +
+          '<div class="name"><span class="waitnum">' + (i + 1) + '</span>' + esc(w.prenom + ' ' + w.nom) + '</div>' +
+          '<div class="sub2">' + esc(w.email + (w.tel ? ' · ' + w.tel : '')) + '</div>' +
         '</div>';
       wl.appendChild(row);
     });
   }
+
+  function places(body){
+    body.key = KEY;
+    return fetch('/api/admin-places', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    })
+      .then(function(r){ return r.json(); })
+      .then(function(data){
+        if (data.error === 'complet') alert('La soirée est complète : il ne reste pas assez de places.');
+        else if (data.error) alert('Une erreur est survenue, réessaie dans un instant.');
+        loadList();
+        return !data.error;
+      })
+      .catch(function(){ alert('Une erreur est survenue, réessaie dans un instant.'); });
+  }
+
+  document.getElementById('addForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    places({
+      action: 'add',
+      event: document.getElementById('eventSelect').value,
+      prenom: document.getElementById('addPrenom').value,
+      nom: document.getElementById('addNom').value,
+      email: document.getElementById('addEmail').value,
+      motif: document.getElementById('addMotif').value,
+      quantity: Number(document.getElementById('addQuantity').value)
+    }).then(function(ok){ if (ok) e.target.reset(); });
+  });
 
   function toggleCheckin(b, value){
     fetch('/api/admin-checkin', {

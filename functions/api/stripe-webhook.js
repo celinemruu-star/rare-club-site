@@ -51,20 +51,30 @@ export async function onRequestPost(context) {
   const amountCents = session.amount_total;
 
   const quantity = optionType === 'duo' ? 2 : 1;
-  const id = crypto.randomUUID().slice(0, 8).toUpperCase();
-  const now = new Date().toISOString();
+  let id;
 
-  // Idempotence : si ce paiement a déjà été traité (Stripe peut renvoyer le même
-  // événement plusieurs fois), on ne recrée pas de billet ni ne renvoie d'email.
-  const existing = await env.DB.prepare('SELECT id FROM billets WHERE stripe_session_id = ?')
-    .bind(session.id)
-    .first();
-  if (existing) return new Response('already processed', { status: 200 });
+  // La place a été réservée au moment du paiement : on la confirme.
+  const held = await env.DB.prepare(
+    "UPDATE billets SET status = 'paid', amount_cents = ? WHERE stripe_session_id = ? AND status = 'pending' RETURNING id"
+  ).bind(amountCents, session.id).first();
 
-  await env.DB.prepare(
-    `INSERT INTO billets (id, event_slug, prenom, nom, email, option_type, option_label, quantity, amount_cents, stripe_session_id, status, checked_in, created_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'paid', 0, ?)`
-  ).bind(id, event, prenom, nom, email, optionType, optionLabel, quantity, amountCents, session.id, now).run();
+  if (held) {
+    id = held.id;
+  } else {
+    // Idempotence : si ce paiement a déjà été traité (Stripe peut renvoyer le même
+    // événement plusieurs fois), on ne recrée pas de billet ni ne renvoie d'email.
+    const existing = await env.DB.prepare('SELECT id FROM billets WHERE stripe_session_id = ?')
+      .bind(session.id)
+      .first();
+    if (existing) return new Response('already processed', { status: 200 });
+
+    // Réservation expirée ou introuvable, mais la personne a payé : on enregistre quand même son billet.
+    id = crypto.randomUUID().slice(0, 8).toUpperCase();
+    await env.DB.prepare(
+      `INSERT INTO billets (id, event_slug, prenom, nom, email, option_type, option_label, quantity, amount_cents, stripe_session_id, status, checked_in, created_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'paid', 0, ?)`
+    ).bind(id, event, prenom, nom, email, optionType, optionLabel, quantity, amountCents, session.id, new Date().toISOString()).run();
+  }
 
   try {
     await sendPaidTicketEmail(env, { id, prenom, nom, email, event, optionType, optionLabel, quantity });

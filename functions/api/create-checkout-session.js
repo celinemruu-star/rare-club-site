@@ -1,21 +1,8 @@
 // Cloudflare Pages Function — POST /api/create-checkout-session
-// Crée une session de paiement Stripe à la volée pour un événement/option donné,
+// Réserve la place, puis crée une session de paiement Stripe à la volée,
 // sans qu'un produit Stripe n'ait besoin d'être pré-créé dans le dashboard.
 
-const EVENT_TITLES = {
-  'evenement-1': "Quelles sont les dernières découvertes dans l'espace ?",
-  'evenement-2': "Comment les profilers du FBI entrent dans la tête d'un tueur ?",
-  'evenement-3': "Quelqu'un qui a vu ce qu'on ne voit jamais.",
-};
-
-// Nombre total de places (billets "single" + "duo", 1 duo = 2 places) par soirée.
-// Les packs (pack3/pack5) sont des crédits pour de futures soirées, pas des
-// places réservées pour cette date précise : ils ne comptent pas dans ce quota.
-const EVENT_CAPACITY = {
-  'evenement-1': 60,
-  'evenement-2': 60,
-  'evenement-3': 40,
-};
+import { EVENTS, CHECKOUT_MINUTES, holdCutoff, insertIfRoom, newId, json } from '../lib/billetterie.js';
 
 export async function onRequestPost(context) {
   const { request, env } = context;
@@ -27,81 +14,87 @@ export async function onRequestPost(context) {
     return json({ error: 'invalid_json' }, 400);
   }
 
-  const event = data.event;
-  const prenom = (data.prenom || '').trim();
-  const nom = (data.nom || '').trim();
-  const email = (data.email || '').trim();
-  const optionType = data.optionType;
-  const optionLabel = (data.optionLabel || '').trim();
-  const priceEuros = Number(data.price);
+  const event = String(data.event || '');
+  const prenom = String(data.prenom || '').trim();
+  const nom = String(data.nom || '').trim();
+  const email = String(data.email || '').trim();
+  const optionType = String(data.optionType || '');
 
-  const eventTitle = EVENT_TITLES[event];
-  if (!eventTitle) return json({ error: 'event_unknown' }, 400);
+  if (!Object.hasOwn(EVENTS, event)) return json({ error: 'event_unknown' }, 400);
   if (!prenom || !nom || !email) return json({ error: 'missing_fields' }, 400);
-  if (!optionType || !optionLabel || !priceEuros || priceEuros <= 0) {
-    return json({ error: 'missing_option' }, 400);
-  }
+  const ev = EVENTS[event];
+  if (!Object.hasOwn(ev.options, optionType)) return json({ error: 'missing_option' }, 400);
+  // Le prix et le libellé viennent du serveur, jamais de la page du visiteur.
+  const option = ev.options[optionType];
 
-  if (optionType === 'single' || optionType === 'duo') {
-    const capacity = EVENT_CAPACITY[event];
-    if (capacity) {
-      const wanted = optionType === 'duo' ? 2 : 1;
-      const row = await env.DB.prepare(
-        `SELECT COALESCE(SUM(quantity), 0) as sold FROM billets
-         WHERE event_slug = ? AND status = 'paid' AND option_type IN ('single', 'duo')`
-      ).bind(event).first();
-      const sold = row ? row.sold : 0;
-      if (sold + wanted > capacity) {
-        return json({ error: 'complet' }, 409);
-      }
-    }
-  }
+  await env.DB.prepare("DELETE FROM billets WHERE status = 'pending' AND created_at <= ?").bind(holdCutoff()).run();
+  await releasePreviousAttempts(env, event, email);
+
+  const id = newId();
+  const reserved = await insertIfRoom(env.DB, {
+    id, event, prenom, nom, email, optionType,
+    optionLabel: option.label,
+    quantity: option.places,
+    amountCents: option.price * 100,
+    status: 'pending',
+  });
+  if (!reserved) return json({ error: 'complet' }, 409);
 
   const origin = new URL(request.url).origin;
-  const amountCents = Math.round(priceEuros * 100);
 
   const params = new URLSearchParams();
   params.append('mode', 'payment');
+  params.append('expires_at', String(Math.floor(Date.now() / 1000) + CHECKOUT_MINUTES * 60));
   params.append('customer_email', email);
   params.append('line_items[0][quantity]', '1');
   params.append('line_items[0][price_data][currency]', 'eur');
-  params.append('line_items[0][price_data][unit_amount]', String(amountCents));
-  params.append('line_items[0][price_data][product_data][name]', optionLabel + ' — ' + eventTitle);
+  params.append('line_items[0][price_data][unit_amount]', String(option.price * 100));
+  params.append('line_items[0][price_data][product_data][name]', option.label + ' — ' + ev.title);
   params.append('success_url', origin + '/billet-confirme.html?session_id={CHECKOUT_SESSION_ID}');
-  const CANCEL_PATHS = {
-    'evenement-1': '/billetterie-evenement-1.html',
-    'evenement-2': '/billetterie-evenement-2.html',
-    'evenement-3': '/billetterie-evenement-3.html',
-  };
-  params.append('cancel_url', origin + (CANCEL_PATHS[event] || '/'));
+  params.append('cancel_url', origin + '/billetterie-' + event + '.html');
   params.append('metadata[event]', event);
   params.append('metadata[optionType]', optionType);
-  params.append('metadata[optionLabel]', optionLabel);
+  params.append('metadata[optionLabel]', option.label);
   params.append('metadata[prenom]', prenom);
   params.append('metadata[nom]', nom);
   params.append('metadata[email]', email);
 
-  const res = await fetch('https://api.stripe.com/v1/checkout/sessions', {
+  let session;
+  try {
+    const res = await stripe(env, '/checkout/sessions', params);
+    if (!res.ok) throw new Error(await res.text());
+    session = await res.json();
+  } catch (err) {
+    console.error('Stripe', err);
+    await env.DB.prepare("DELETE FROM billets WHERE id = ? AND status = 'pending'").bind(id).run();
+    return json({ error: 'stripe_error' }, 500);
+  }
+
+  await env.DB.prepare('UPDATE billets SET stripe_session_id = ? WHERE id = ?').bind(session.id, id).run();
+  return json({ url: session.url });
+}
+
+// Si la même personne recommence son achat, on ferme sa page de paiement précédente et on
+// libère la place. Si Stripe refuse (elle vient de payer), la place reste prise.
+async function releasePreviousAttempts(env, event, email) {
+  const previous = await env.DB.prepare(
+    "SELECT id, stripe_session_id FROM billets WHERE event_slug = ? AND email = ? AND status = 'pending' AND stripe_session_id IS NOT NULL"
+  ).bind(event, email).all();
+  for (const row of previous.results || []) {
+    const res = await stripe(env, '/checkout/sessions/' + row.stripe_session_id + '/expire', '');
+    if (res.ok) {
+      await env.DB.prepare("DELETE FROM billets WHERE id = ? AND status = 'pending'").bind(row.id).run();
+    }
+  }
+}
+
+function stripe(env, path, body) {
+  return fetch('https://api.stripe.com/v1' + path, {
     method: 'POST',
     headers: {
       Authorization: 'Bearer ' + env.STRIPE_SECRET_KEY,
       'Content-Type': 'application/x-www-form-urlencoded',
     },
-    body: params.toString(),
-  });
-
-  if (!res.ok) {
-    const text = await res.text();
-    return json({ error: 'stripe_error', details: text }, 500);
-  }
-
-  const session = await res.json();
-  return json({ url: session.url });
-}
-
-function json(obj, status) {
-  return new Response(JSON.stringify(obj), {
-    status: status || 200,
-    headers: { 'Content-Type': 'application/json' },
+    body: body.toString(),
   });
 }

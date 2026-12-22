@@ -77,6 +77,13 @@
       });
   }
 
+  // Les noms et emails sont saisis par les visiteurs : on les neutralise avant de les afficher.
+  function esc(v){
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function(c){
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
   function render(filter){
     filter = (filter || '').toLowerCase();
     var list = document.getElementById('list');
@@ -95,8 +102,8 @@
       row.className = 'row' + (p.checked_in ? ' checked' : '');
       row.innerHTML =
         '<div>' +
-          '<div class="name">' + p.prenom + ' ' + p.nom + '<span class="tag ' + p.status + '">' + (p.status === 'confirmed' ? 'Confirmé' : 'Attente') + '</span></div>' +
-          '<div class="sub2">' + p.email + (p.telephone ? ' · ' + p.telephone : '') + ' · #' + p.id + '</div>' +
+          '<div class="name">' + esc(p.prenom + ' ' + p.nom) + '<span class="tag ' + esc(p.status) + '">' + (p.status === 'confirmed' ? 'Confirmé' : 'Attente') + '</span></div>' +
+          '<div class="sub2">' + esc(p.email + (p.telephone ? ' · ' + p.telephone : '') + ' · #' + p.id) + '</div>' +
         '</div>';
 
       var btn = document.createElement('button');
