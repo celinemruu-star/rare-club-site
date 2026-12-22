@@ -16,7 +16,7 @@ const EVENT_INFO = {
   'evenement-3': {
     title: "Quelqu'un qui a vu ce qu'on ne voit jamais.",
     date: 'Mardi 26 janvier 2027 · 19h00',
-    lieu: 'Chartrons, Bordeaux — adresse communiquée par email',
+    lieu: 'Bordeaux — adresse communiquée par email',
   },
 };
 
