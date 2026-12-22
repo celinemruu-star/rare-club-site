@@ -73,7 +73,7 @@
   .event-card .meta span{font-size:12.5px; color:var(--cream-dim);}
   .event-card .meta svg, .other-card .dt svg{width:13px; height:13px; vertical-align:-2px; margin-right:5px; opacity:0.8;}
 
-  /* ---- top tabs : acheter / pack / cadeau ---- */
+  /* ---- top tabs : acheter / cadeau ---- */
   .tabs{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:24px;}
   .tab-btn{
     font-family:var(--font-mono); font-size:11px; letter-spacing:0.08em; text-transform:uppercase;
@@ -135,7 +135,7 @@
   .secure-note svg{flex:none;}
   .manual-note{font-size:12px; color:var(--rose-dim); margin:0 0 20px; max-width:52ch;}
 
-  /* ---- gift / pack redemption option grid ---- */
+  /* ---- gift redemption option grid ---- */
   .redeem-note{font-size:13px; color:var(--cream-dim); margin:0 0 20px; max-width:52ch;}
 
   /* ---- other events ---- */
@@ -213,7 +213,6 @@
 
   <div class="tabs">
     <button class="tab-btn active" type="button" data-tab="buy">Acheter un billet</button>
-    <button class="tab-btn" type="button" data-tab="pack">J'ai déjà un pack</button>
     <button class="tab-btn" type="button" data-tab="gift">J'ai un bon cadeau</button>
   </div>
 
@@ -224,18 +223,6 @@
       <div class="option selected" data-opt="single" data-price="6" data-label="Billet unique">
         <div class="opt-left"><div class="radio"></div><div><p class="opt-title">Billet unique</p></div></div>
         <div class="opt-price">6€</div>
-      </div>
-      <div class="option" data-opt="duo" data-price="12" data-label="Je viens accompagné(e)">
-        <div class="opt-left"><div class="radio"></div><div><p class="opt-title">Je viens accompagné(e)</p><p class="opt-sub">2 billets · soit 6€ le billet</p></div></div>
-        <div class="opt-price">12€</div>
-      </div>
-      <div class="option" data-opt="pack3" data-price="42" data-label="Pack nominatif de 3 soirées">
-        <div class="opt-left"><div class="radio"></div><div><p class="opt-title">Pack nominatif de 3 soirées</p><p class="opt-sub">Soit 14€ le billet · valable 6 mois · place garantie jusqu'à 7 jours avant l'évènement</p></div></div>
-        <div class="opt-price">42€</div>
-      </div>
-      <div class="option" data-opt="pack5" data-price="60" data-label="Pack nominatif de 5 soirées">
-        <div class="opt-left"><div class="radio"></div><div><p class="opt-title">Pack nominatif de 5 soirées</p><p class="opt-sub">Soit 12€ le billet · valable 6 mois · place garantie jusqu'à 7 jours avant l'évènement</p></div></div>
-        <div class="opt-price">60€</div>
       </div>
     </div>
 
@@ -267,19 +254,6 @@
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
         Paiement sécurisé par Stripe — RARE Club ne stocke aucune donnée bancaire
       </p>
-    </div>
-  </div>
-
-  <!-- ===== J'AI DÉJÀ UN PACK ===== -->
-  <div class="tab-panel" id="panel-pack">
-    <p class="redeem-note">Entre les coordonnées avec lesquelles tu as acheté ton pack pour réserver ta place à cette soirée. Ta place sera confirmée par email sous 24h.</p>
-    <div class="coords" style="border-top:none; padding-top:0;">
-      <div class="row2">
-        <div class="field"><label for="pPrenom">Prénom</label><input id="pPrenom" type="text" placeholder="Prénom" required></div>
-        <div class="field"><label for="pNom">Nom</label><input id="pNom" type="text" placeholder="Nom" required></div>
-      </div>
-      <div class="field"><label for="pEmail">Email utilisé à l'achat du pack</label><input id="pEmail" type="email" placeholder="Adresse email" required></div>
-      <button class="pay-btn" type="button" id="packBtn">Réserver ma place avec mon pack</button>
     </div>
   </div>
 
@@ -412,16 +386,6 @@
         btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Continuer vers le paiement — <span id="buyPrice">' + selected.price + '€</span>';
         alert('Une erreur est survenue, réessaie dans un instant.');
       });
-  });
-
-  document.getElementById('packBtn').addEventListener('click', function(){
-    var prenom = document.getElementById('pPrenom').value.trim();
-    var nom = document.getElementById('pNom').value.trim();
-    var email = document.getElementById('pEmail').value.trim();
-    if (!validCoords(prenom, nom, email)) return;
-    var subject = encodeURIComponent('RARE Club — Réservation avec mon pack');
-    var body = encodeURIComponent('Bonjour,\n\nJe souhaite réserver ma place pour la soirée du 12 janvier avec mon pack.\n\nPrénom : ' + prenom + '\nNom : ' + nom + '\nEmail utilisé à l\'achat du pack : ' + email);
-    window.location.href = 'mailto:contact.rareclub@gmail.com?subject=' + subject + '&body=' + body;
   });
 
   document.getElementById('giftBtn').addEventListener('click', function(){
