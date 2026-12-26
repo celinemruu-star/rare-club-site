@@ -2,6 +2,8 @@
 // Enregistre une inscription sur la liste d'attente d'une soirée payante complète,
 // et envoie une notification par email à RARE Club (pas à la personne inscrite).
 
+import { EVENTS, TAKEN_SQL, holdCutoff } from '../lib/billetterie.js';
+
 const EVENT_TITLES = {
   'evenement-1': "Comment explore-t-on la vie extraterrestre ?",
   'evenement-2': "Comment les profilers du FBI entrent dans la tête d'un tueur ?",
@@ -30,6 +32,10 @@ export async function onRequestPost(context) {
   const eventTitle = EVENT_TITLES[event];
   if (!eventTitle) return json({ error: 'event_unknown' }, 400);
   if (!prenom || !nom || !email) return json({ error: 'missing_fields' }, 400);
+
+  // Pas de liste d'attente tant que toutes les places ne sont pas prises.
+  const { pris } = await env.DB.prepare(`SELECT ${TAKEN_SQL} AS pris`).bind(event, holdCutoff()).first();
+  if (pris < EVENTS[event].capacity) return json({ error: 'places_disponibles' }, 409);
 
   const id = crypto.randomUUID().slice(0, 8).toUpperCase();
   const now = new Date().toISOString();

@@ -81,7 +81,7 @@
   <a class="back" href="/">← Retour</a>
 </nav>
 
-<main>
+<main style="visibility:hidden;">
 
   <p class="eyebrow">Bordeaux</p>
   <h1 id="eventTitle">Cette soirée</h1>
@@ -137,16 +137,16 @@
   document.getElementById('eventTitle').innerHTML = ev.title.replace(/\S+-\S+/g, '<span style="white-space:nowrap">$&</span>');
   document.getElementById('eventMeta').textContent = ev.meta;
 
-  // Il reste des places : on renvoie vers la billetterie. Sauf si la billetterie vient elle-même
-  // d'envoyer la personne ici (dernières places en cours de paiement), pour ne pas tourner en rond.
-  if (EVENTS[eventSlug] && document.referrer.indexOf('/billetterie-evenement-') === -1) {
-    fetch('/api/disponibilites')
-      .then(function(r){ return r.json(); })
-      .then(function(d){
-        if (d.complet && d.complet[eventSlug] === false) window.location.replace('/billetterie-' + eventSlug);
-      })
-      .catch(function(){});
-  }
+  // La page reste cachée tant qu'on n'a pas la preuve que toutes les places sont prises.
+  // Sinon (ou si la vérification échoue), on renvoie vers la billetterie.
+  function versBilletterie(){ window.location.replace(EVENTS[eventSlug] ? '/billetterie-' + eventSlug : '/#events'); }
+  fetch('/api/disponibilites')
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      if (d.attente && d.attente[eventSlug]) document.querySelector('main').style.visibility = 'visible';
+      else versBilletterie();
+    })
+    .catch(versBilletterie);
 
   document.getElementById('waitlistForm').addEventListener('submit', function(e){
     e.preventDefault();
@@ -167,6 +167,7 @@
     })
       .then(function(r){ return r.json(); })
       .then(function(data){
+        if (data.error === 'places_disponibles') { versBilletterie(); return; }
         if (!data.ok) throw new Error(data.error || 'erreur inconnue');
         document.getElementById('formCard').style.display = 'none';
         document.getElementById('doneCard').style.display = 'block';
