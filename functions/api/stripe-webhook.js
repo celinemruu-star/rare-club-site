@@ -2,6 +2,8 @@
 // Reçoit la confirmation de paiement de Stripe, enregistre le billet dans D1,
 // et envoie le billet (QR code) par email via Resend.
 
+import { abonnementPaye, abonnementTermine } from '../lib/abonnement.js';
+
 const EVENT_INFO = {
   'evenement-1': {
     title: "Comment explore-t-on la vie extraterrestre ?",
@@ -36,12 +38,24 @@ export async function onRequestPost(context) {
     return new Response('invalid json', { status: 400 });
   }
 
+  if (stripeEvent.type === 'customer.subscription.deleted') {
+    await abonnementTermine(env, stripeEvent.data.object);
+    return new Response('ok', { status: 200 });
+  }
+
   if (stripeEvent.type !== 'checkout.session.completed') {
     return new Response('ignored', { status: 200 });
   }
 
   const session = stripeEvent.data.object;
   const meta = session.metadata || {};
+
+  // Un abonnement n'est pas un billet de soirée : il a son propre enregistrement.
+  if (session.mode === 'subscription') {
+    if (meta.type === 'abonnement') await abonnementPaye(env, session);
+    return new Response('ok', { status: 200 });
+  }
+
   const event = meta.event;
   const optionType = meta.optionType;
   const optionLabel = meta.optionLabel;

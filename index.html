@@ -577,6 +577,9 @@
 
       <h4><span class="fr">5. Si la soirée est annulée par RARE Club</span><span class="en">5. If the evening is cancelled by RARE Club</span></h4>
       <p><span class="fr">En cas d'annulation ou de report à notre initiative (indisponibilité de l'invité, force majeure), tous les billets sont intégralement remboursés ou, si tu préfères, reportés vers une prochaine date.</span><span class="en">If we cancel or reschedule an evening (guest unavailability, force majeure), all tickets are fully refunded or, if you prefer, transferred to a future date.</span></p>
+
+      <h4><span class="fr">6. Abonnement « Les Rares »</span><span class="en">6. "Les Rares" subscription</span></h4>
+      <p><span class="fr">L'abonnement coûte 39 € par mois. Il est limité à 10 personnes et réserve une place à chaque soirée RARE Club, avec au moins 3 soirées par mois. Il est nominatif : la place ne se prête pas. Le premier paiement a lieu à l'inscription, puis l'abonnement se renouvelle chaque mois à la même date, jusqu'à sa résiliation. Il est sans engagement : tu peux le résilier à tout moment en ligne, sur <a class="inline" href="/abonnement#gerer">rareclub.fr/abonnement</a>. La résiliation prend effet à la fin du mois déjà payé, et tu gardes tes places jusque-là.</span><span class="en">The subscription costs €39 per month. It is limited to 10 people and reserves one seat at every RARE Club evening, with at least 3 evenings per month. It is personal: the seat cannot be lent. The first payment is taken when you sign up, then the subscription renews every month on the same date until cancelled. There is no commitment: you can cancel online at any time at <a class="inline" href="/abonnement#gerer">rareclub.fr/abonnement</a>. Cancellation takes effect at the end of the month already paid for, and you keep your seats until then.</span></p>
     </div>
 
     <div class="legal-panel" data-panel="privacy">
@@ -584,7 +587,7 @@
       <p><span class="fr">Dernière mise à jour : décembre 2026.</span><span class="en">Last updated: December 2026.</span></p>
 
       <h4><span class="fr">Quelles données on collecte</span><span class="en">What data we collect</span></h4>
-      <p><span class="fr">Quand tu t'inscris à la newsletter, à la liste d'attente ou que tu achètes un billet, on collecte : prénom, nom, email et, pour les billets et la liste d'attente, ton numéro de téléphone et comment tu nous as connus. C'est tout.</span><span class="en">When you sign up for the newsletter, the waitlist, or buy a ticket, we collect: first name, last name, email and, for tickets and the waitlist, your phone number and how you heard about us. That's it.</span></p>
+      <p><span class="fr">Quand tu t'inscris à la newsletter, à la liste d'attente, que tu achètes un billet ou que tu t'abonnes, on collecte : prénom, nom, email et, pour les billets, l'abonnement et la liste d'attente, ton numéro de téléphone et comment tu nous as connus. C'est tout.</span><span class="en">When you sign up for the newsletter, the waitlist, buy a ticket or subscribe, we collect: first name, last name, email and, for tickets, the subscription and the waitlist, your phone number and how you heard about us. That's it.</span></p>
 
       <h4><span class="fr">Pourquoi</span><span class="en">Why</span></h4>
       <ul>
@@ -595,7 +598,7 @@
       <p><span class="fr">On ne vend ni ne partage jamais tes données avec un tiers à des fins commerciales.</span><span class="en">We never sell or share your data with a third party for commercial purposes.</span></p>
 
       <h4><span class="fr">Qui y a accès</span><span class="en">Who has access</span></h4>
-      <p><span class="fr">Seule l'équipe RARE Club. Le paiement des billets est géré par Stripe, qui a sa propre politique de confidentialité.</span><span class="en">Only the RARE Club team. Ticket payment is handled by Stripe, which has its own privacy policy.</span></p>
+      <p><span class="fr">Seule l'équipe RARE Club. Le paiement des billets et de l'abonnement est géré par Stripe, qui a sa propre politique de confidentialité.</span><span class="en">Only the RARE Club team. Ticket and subscription payment is handled by Stripe, which has its own privacy policy.</span></p>
 
       <h4><span class="fr">Tes droits</span><span class="en">Your rights</span></h4>
       <p><span class="fr">Conformément au RGPD, tu peux à tout moment demander l'accès, la correction ou la suppression de tes données en écrivant à <a class="inline" href="mailto:contact.rareclub@gmail.com">contact.rareclub@gmail.com</a>.</span><span class="en">In accordance with GDPR, you can request access to, correction of, or deletion of your data at any time by writing to <a class="inline" href="mailto:contact.rareclub@gmail.com">contact.rareclub@gmail.com</a>.</span></p>
@@ -676,6 +679,8 @@
       legalOverlay.classList.add('open');
     });
   });
+  // rareclub.fr/#cgv ouvre directement les conditions de vente
+  if (location.hash === '#cgv') document.querySelector('[data-legal="cgv"]').click();
   document.getElementById('legalClose').addEventListener('click', function(){
     legalOverlay.classList.remove('open');
   });

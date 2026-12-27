@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les Rares, l'abonnement RARE Club</title>
+<meta name="description" content="Une place réservée à chaque soirée RARE Club, à Bordeaux. 39 € par mois, sans engagement, pour 10 personnes seulement.">
+<!-- Page envoyée en privé aux personnes intéressées : elle n'apparaît pas dans Google. -->
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/favicon.png">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+  :root{
+    --wine:#1a020b;
+    --wine-soft:#260c17;
+    --cream:#faf8f2;
+    --cream-dim:#e4ddcf;
+    --rose-dim: rgba(250,248,242,0.64);
+    --champagne-light:#ecd299;
+    --line: rgba(250,248,242,0.16);
+    --line-strong: rgba(250,248,242,0.3);
+    --font-display:'Playfair Display', Georgia, serif;
+    --font-body:'Inter', system-ui, -apple-system, sans-serif;
+    --font-mono:'IBM Plex Mono','Courier New',monospace;
+  }
+  *{box-sizing:border-box;}
+  body{background:var(--wine); color:var(--cream); font-family:var(--font-body); margin:0; line-height:1.55;}
+  a{color:inherit;}
+
+  nav{display:flex; align-items:center; justify-content:space-between; padding:22px 28px; max-width:620px; margin:0 auto;}
+  nav .word{font-family:var(--font-display); font-style:italic; font-weight:600; font-size:20px;}
+  nav .back{
+    display:flex; align-items:center; gap:6px;
+    font-family:var(--font-mono); font-size:11px; letter-spacing:0.1em; text-transform:uppercase;
+    color:var(--rose-dim); text-decoration:none; border:1px solid var(--line); border-radius:999px; padding:6px 13px;
+    transition:background 0.15s, color 0.15s, border-color 0.15s;
+  }
+  nav .back:hover{background:var(--cream); border-color:var(--cream); color:var(--wine);}
+
+  main{max-width:620px; margin:0 auto; padding:20px 28px 100px;}
+
+  .eyebrow{
+    font-family:var(--font-mono); font-size:11px; letter-spacing:0.18em; text-transform:uppercase;
+    color:var(--rose-dim); margin:0 0 14px;
+  }
+
+
+
+  /* ---- coordinates form ---- */
+  .coords{border-top:1px solid var(--line); padding-top:24px;}
+  .coords h3{font-family:var(--font-display); font-style:italic; font-weight:600; font-size:17px; margin:0 0 16px;}
+  .field{margin-bottom:14px;}
+  .field label{display:block; font-family:var(--font-mono); font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color:var(--rose-dim); margin-bottom:6px;}
+  .field input, .field select{
+    width:100%; font-family:var(--font-body); font-size:14px; color:var(--cream);
+    background:var(--wine-soft); border:1px solid var(--line-strong); border-radius:8px;
+    padding:12px 14px;
+  }
+  .field input::placeholder{color:var(--rose-dim);}
+  .field select{appearance:none; background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8"><path d="M1 1l5 5 5-5" stroke="%23a9a79c" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'); background-repeat:no-repeat; background-position:right 14px center;}
+  .row2{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+
+  .pay-btn{
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    width:100%; font-family:var(--font-body); font-weight:600; font-size:13px;
+    letter-spacing:0.1em; text-transform:uppercase;
+    color:var(--wine); background:var(--cream); border:2px solid var(--cream); border-radius:999px;
+    padding:17px; cursor:pointer; margin-top:8px;
+    transition:background 0.15s, color 0.15s;
+  }
+  .pay-btn:hover{background:var(--wine); color:var(--cream); box-shadow:inset 0 0 0 1px var(--cream);}
+  .secure-note{
+    display:flex; align-items:center; justify-content:center; gap:7px;
+    font-family:var(--font-mono); font-size:11px; color:var(--rose-dim);
+    margin-top:14px; text-align:center;
+  }
+  .secure-note svg{flex:none;}
+  .manual-note{font-size:12px; color:var(--rose-dim); margin:0 0 20px; max-width:52ch;}
+
+  h1{font-family:var(--font-display); font-style:italic; font-weight:600; font-size:clamp(38px,11vw,56px); line-height:1.05; margin:0 0 14px; text-wrap:balance;}
+  .surtitre{font-size:15px; font-weight:600; color:var(--champagne-light); margin:0 0 6px;}
+  .lead{font-size:16px; color:var(--cream-dim); margin:0 0 30px; max-width:46ch;}
+  .prix{background:var(--wine-soft); border:1px solid var(--line); padding:24px 22px; margin-bottom:34px;}
+  .prix .montant{font-family:var(--font-display); font-style:italic; font-weight:600; font-size:44px; line-height:1;}
+  .prix .montant small{font-size:18px; font-weight:500; color:var(--cream-dim);}
+  .prix .detail{font-size:13px; color:var(--rose-dim); margin:10px 0 0;}
+  h2{font-family:var(--font-display); font-style:italic; font-weight:600; font-size:21px; margin:0 0 14px;}
+  ul.inclus{list-style:none; padding:0; margin:0 0 34px;}
+  ul.inclus li{border-top:1px solid var(--line); padding:14px 0; font-size:14px; color:var(--rose-dim);}
+  ul.inclus strong{display:block; color:var(--cream); font-weight:600; font-size:15px;}
+  .regles{font-size:13.5px; color:var(--cream-dim); padding-left:18px; margin:0 0 34px;}
+  .regles li{margin-bottom:8px;}
+  .accord{display:flex; gap:11px; align-items:flex-start; font-size:13px; color:var(--cream-dim); margin:20px 0 14px; cursor:pointer;}
+  .accord input{width:20px; height:20px; flex:none; margin:0; accent-color:var(--champagne-light);}
+  .msg{font-size:13.5px; margin:12px 0 0; color:var(--champagne-light); min-height:1.4em;}
+  .pay-btn:disabled{opacity:.55; cursor:default;}
+  .gerer{border-top:1px solid var(--line); margin-top:46px; padding-top:26px; scroll-margin-top:20px;}
+  .gerer p:not(.msg){font-size:13.5px; color:var(--cream-dim); margin:0 0 16px;}
+  .gerer .pay-btn{background:transparent; color:var(--cream); border-width:1px;}
+  .gerer .pay-btn:hover{background:var(--cream); color:var(--wine);}
+  :focus-visible{outline:2px solid var(--champagne-light); outline-offset:3px;}
+  [hidden]{display:none !important;}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="word">RARE Club</span>
+  <a class="back" href="/">← Retour</a>
+</nav>
+
+<main>
+
+  <section id="merci" hidden>
+    <h1>Bienvenue parmi Les Rares</h1>
+    <p class="lead">Ton abonnement est enregistré. Tu reçois un email de confirmation dans quelques instants. À très vite !</p>
+  </section>
+
+  <div id="offre">
+    <p class="surtitre">L'abonnement RARE Club</p>
+    <h1>Les Rares</h1>
+    <p class="lead">Une place réservée pour toi à chaque soirée RARE Club, à Bordeaux. On n'ouvre que 10 abonnements.</p>
+
+    <div class="prix">
+      <div class="montant">39 € <small>par mois</small></div>
+      <p class="detail">Sans engagement. Tarif gardé tant que tu restes abonné·e.</p>
+    </div>
+
+    <h2>Ce qui est inclus</h2>
+    <ul class="inclus">
+      <li><strong>Ta place à toutes les soirées</strong>Au moins 3 mardis par mois, sans avoir à réserver.</li>
+      <li><strong>L'entrée prioritaire</strong>Tu passes avant la file et tu choisis où t'asseoir.</li>
+      <li><strong>Les invité·es en avant-première</strong>Tu connais leur nom avant tout le monde.</li>
+      <li><strong>Une question garantie</strong>Tu poses la tienne à chaque soirée.</li>
+      <li><strong>Un·e ami·e invité·e</strong>Une fois par trimestre, sa place est offerte.</li>
+    </ul>
+
+    <h2>Comment ça marche</h2>
+    <ul class="regles">
+      <li>Le premier paiement a lieu à l'inscription, puis chaque mois à la même date.</li>
+      <li>L'abonnement est à ton nom : ta place ne se prête pas.</li>
+      <li>Tu ne peux pas venir ? Préviens-nous 48 h avant.</li>
+      <li>Tu résilies en ligne quand tu veux. Tu gardes tes places jusqu'à la fin du mois déjà payé.</li>
+    </ul>
+
+    <p class="lead" id="complet" hidden>Les 10 abonnements sont pris. Écris-nous à <a href="mailto:contact.rareclub@gmail.com?subject=Abonnement%20Les%20Rares">contact.rareclub@gmail.com</a> pour être prévenu·e si une place se libère.</p>
+
+    <form class="coords" id="form" novalidate>
+      <h3>Tes coordonnées</h3>
+      <div class="row2">
+        <div class="field"><label for="fPrenom">Prénom</label><input id="fPrenom" type="text" autocomplete="given-name" placeholder="Prénom"></div>
+        <div class="field"><label for="fNom">Nom</label><input id="fNom" type="text" autocomplete="family-name" placeholder="Nom"></div>
+      </div>
+      <div class="field"><label for="fEmail">Adresse email</label><input id="fEmail" type="email" autocomplete="email" placeholder="Adresse email"></div>
+      <div class="field"><label for="fTel">Numéro de téléphone</label><input id="fTel" type="tel" autocomplete="tel" placeholder="06 12 34 56 78"></div>
+      <div class="field">
+        <label for="fFrom">Comment nous as-tu connu ?</label>
+        <select id="fFrom">
+          <option value="">Choisis une option</option>
+          <option>Bouche à oreille</option>
+          <option>Instagram</option>
+          <option>TikTok</option>
+          <option>Moteur de recherche IA (ChatGPT, Perplexity…)</option>
+          <option>Autre</option>
+        </select>
+      </div>
+      <label class="accord"><input type="checkbox" id="fAccord"><span>J'ai compris que je paie 39 € aujourd'hui, puis 39 € chaque mois, jusqu'à ce que je résilie. J'accepte les <a href="/#cgv" target="_blank" rel="noopener">conditions de vente</a>.</span></label>
+      <button class="pay-btn" type="submit" id="btn">M'abonner — 39&nbsp;€ par mois</button>
+      <p class="msg" id="msg" role="alert"></p>
+      <p class="secure-note">Paiement sécurisé par Stripe. RARE Club ne stocke aucune donnée bancaire.</p>
+    </form>
+  </div>
+
+  <form class="gerer" id="gerer" novalidate>
+    <h2>Gérer ou résilier mon abonnement</h2>
+    <p>Entre l'email de ton abonnement. Tu reçois un lien pour changer de carte ou résilier en ligne.</p>
+    <div class="field"><label for="gEmail">Adresse email</label><input id="gEmail" type="email" autocomplete="email" placeholder="Adresse email"></div>
+    <button class="pay-btn" type="submit" id="gBtn">Recevoir mon lien</button>
+    <p class="msg" id="gMsg" role="status"></p>
+  </form>
+
+</main>
+
+<script>
+  /* ---- Google Analytics 4 : même logique de consentement que la page d'accueil
+     (préférence déjà enregistrée là-bas, partagée via le même domaine). ---- */
+  var GA_ID = 'G-ED3B4REJJ4';
+  var gaLoaded = false;
+  function loadGA(){
+    if (gaLoaded) return;
+    gaLoaded = true;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){ dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', GA_ID);
+    attachClickTracking();
+  }
+  function trackEvent(name, label){
+    if (window.gtag) gtag('event', name, { event_label: label });
+  }
+
+  /* ---- Microsoft Clarity : même logique de consentement ---- */
+  var CLARITY_ID = 'z5rwc8j31';
+  var clarityLoaded = false;
+  function loadClarity(){
+    if (clarityLoaded) return;
+    clarityLoaded = true;
+    (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", CLARITY_ID);
+  }
+  function loadAnalytics(){ loadGA(); loadClarity(); }
+
+  function labelOf(el){ return (el.textContent || '').trim().replace(/\s+/g,' ').slice(0,80); }
+  function attachClickTracking(){
+    document.addEventListener('click', function(e){
+      var ticketEl = e.target.closest('.pay-btn, .ci-remove, [data-add]');
+      if (ticketEl) { trackEvent('ticket_click', labelOf(ticketEl)); return; }
+      var tabEl = e.target.closest('.tab-btn');
+      if (tabEl) { trackEvent('button_click', labelOf(tabEl)); }
+    });
+  }
+  try {
+    var savedPrefs = JSON.parse(localStorage.getItem('rareClubCookiePrefs') || '{}');
+    if (savedPrefs.analytics) loadAnalytics();
+  } catch(e){}
+
+
+  var $ = function(id){ return document.getElementById(id); };
+  var val = function(id){ return $(id).value.trim(); };
+  var estEmail = function(e){ return /^\S+@\S+\.\S+$/.test(e); };
+  var params = new URLSearchParams(location.search);
+
+  if (params.get('merci')) { $('merci').hidden = false; $('offre').hidden = true; }
+  if (params.get('lien')) $('gMsg').textContent = params.get('lien') === 'expire' ? 'Ce lien a expiré. Demande-en un nouveau ici.' : 'Le lien n\'a pas fonctionné. Réessaie ou écris-nous à contact.rareclub@gmail.com.';
+
+  function afficherComplet(){ $('complet').hidden = false; $('form').hidden = true; }
+
+  // ---- les 10 abonnements sont pris ? ----
+  fetch('/api/abonnement').then(function(r){ return r.json(); }).then(function(d){ if (d.complet) afficherComplet(); }).catch(function(){});
+
+  function poster(url, corps){
+    return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corps) }).then(function(r){ return r.json(); });
+  }
+
+  // ---- inscription ----
+  var MESSAGES = {
+    deja_abonne: 'Cet email a déjà un abonnement actif. Tu peux le gérer plus bas.',
+    paiement_en_cours: 'Un paiement est déjà en cours avec cet email. Regarde tes emails ou réessaie dans 30 minutes.'
+  };
+  $('form').addEventListener('submit', function(e){
+    e.preventDefault();
+    var msg = $('msg'), btn = $('btn'), texte = btn.textContent;
+    if (!val('fPrenom') || !val('fNom')) { msg.textContent = 'Indique ton prénom et ton nom.'; return; }
+    if (!estEmail(val('fEmail'))) { msg.textContent = 'Indique une adresse email valide.'; return; }
+    if (val('fTel').replace(/\D/g, '').length < 9) { msg.textContent = 'Indique un numéro de téléphone valide.'; return; }
+    if (!$('fAccord').checked) { msg.textContent = 'Coche la case pour confirmer le paiement mensuel et les conditions de vente.'; return; }
+    msg.textContent = ''; btn.disabled = true; btn.textContent = 'Un instant…';
+    poster('/api/abonnement', { prenom: val('fPrenom'), nom: val('fNom'), email: val('fEmail'), tel: val('fTel'), source: $('fFrom').value, accord: true })
+      .then(function(d){
+        if (d.url) { location.href = d.url; return; }
+        if (d.error === 'complet') { afficherComplet(); $('complet').scrollIntoView({ block: 'center' }); return; }
+        throw new Error(d.error);
+      })
+      .catch(function(err){
+        btn.disabled = false; btn.textContent = texte;
+        msg.textContent = MESSAGES[err.message] || 'Le paiement ne s\'est pas ouvert. Réessaie dans un instant.';
+      });
+  });
+
+  // ---- gérer / résilier ----
+  $('gerer').addEventListener('submit', function(e){
+    e.preventDefault();
+    var msg = $('gMsg'), btn = $('gBtn');
+    if (!estEmail(val('gEmail'))) { msg.textContent = 'Indique une adresse email valide.'; return; }
+    btn.disabled = true;
+    poster('/api/abonnement-gerer', { email: val('gEmail') })
+      .then(function(d){ if (!d.ok) throw new Error(); msg.textContent = 'Si cet email a un abonnement, le lien vient de partir. Regarde aussi tes spams.'; })
+      .catch(function(){ msg.textContent = 'L\'email n\'est pas parti. Réessaie ou écris-nous à contact.rareclub@gmail.com.'; })
+      .then(function(){ btn.disabled = false; });
+  });
+</script>
+
+</body>
+</html>
