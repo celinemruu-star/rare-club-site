@@ -19,7 +19,7 @@ export const EVENTS = {
   'evenement-1': {
     title: "Comment explore-t-on la vie extraterrestre ?",
     capacity: 60,
-    options: { single: { label: 'Billet unique', price: 6, places: 1 } },
+    options: { single: { label: 'Billet unique', price: 8, places: 1 } },
   },
   'evenement-2': {
     title: "Comment les profilers du FBI entrent dans la tête d'un tueur ?",
