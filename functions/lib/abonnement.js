@@ -59,7 +59,7 @@ export async function envoyer(env, to, subject, contenu) {
   if (!res.ok) throw new Error('Resend error: ' + res.status + ' ' + (await res.text()));
 }
 
-const NOTIFY_EMAIL = 'contact.rareclub@gmail.com';
+export const NOTIFY_EMAIL = 'contact.rareclub@gmail.com';
 
 // Appelé par stripe-webhook.js quand un abonnement vient d'être payé.
 export async function abonnementPaye(env, session) {

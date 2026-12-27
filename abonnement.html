@@ -144,7 +144,14 @@
       <li>Tu résilies en ligne quand tu veux. Tu gardes tes places jusqu'à la fin du mois déjà payé.</li>
     </ul>
 
-    <p class="lead" id="complet" hidden>Les 10 abonnements sont pris. Écris-nous à <a href="mailto:contact.rareclub@gmail.com?subject=Abonnement%20Les%20Rares">contact.rareclub@gmail.com</a> pour être prévenu·e si une place se libère.</p>
+    <form class="coords" id="complet" hidden novalidate>
+      <h3>Les 10 abonnements sont pris</h3>
+      <p class="manual-note">Laisse ton email. On t'écrit quand de nouvelles places ouvrent, et seulement pour ça.</p>
+      <div class="field"><label for="aPrenom">Prénom</label><input id="aPrenom" type="text" autocomplete="given-name" placeholder="Prénom"></div>
+      <div class="field"><label for="aEmail">Adresse email</label><input id="aEmail" type="email" autocomplete="email" placeholder="Adresse email"></div>
+      <button class="pay-btn" type="submit" id="aBtn">Préviens-moi</button>
+      <p class="msg" id="aMsg" role="status"></p>
+    </form>
 
     <form class="coords" id="form" novalidate>
       <h3>Tes coordonnées</h3>
@@ -273,6 +280,22 @@
         btn.disabled = false; btn.textContent = texte;
         msg.textContent = MESSAGES[err.message] || 'Le paiement ne s\'est pas ouvert. Réessaie dans un instant.';
       });
+  });
+
+  // ---- prévenir pour la prochaine vague ----
+  $('complet').addEventListener('submit', function(e){
+    e.preventDefault();
+    var msg = $('aMsg'), btn = $('aBtn');
+    if (!val('aPrenom')) { msg.textContent = 'Indique ton prénom.'; return; }
+    if (!estEmail(val('aEmail'))) { msg.textContent = 'Indique une adresse email valide.'; return; }
+    btn.disabled = true;
+    poster('/api/abonnement-attente', { prenom: val('aPrenom'), email: val('aEmail') })
+      .then(function(d){
+        if (d.error === 'places_disponibles') { location.reload(); return; }   // une place vient de se libérer
+        if (!d.ok) throw new Error();
+        btn.hidden = true; msg.textContent = 'C\'est noté ! On t\'écrit dès que de nouvelles places ouvrent.';
+      })
+      .catch(function(){ btn.disabled = false; msg.textContent = 'Ça n\'a pas marché. Réessaie dans un instant.'; });
   });
 
   // ---- gérer / résilier ----
