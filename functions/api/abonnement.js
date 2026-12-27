@@ -39,7 +39,7 @@ export async function onRequestPost({ request, env }) {
     mode: 'subscription',
     locale: 'fr',
     expires_at: String(Math.floor(Date.now() / 1000) + CHECKOUT_MINUTES * 60),
-    'payment_method_types[0]': 'card',
+    'allowed_payment_method_types[0]': 'card',
     customer_email: a.email,
     'line_items[0][quantity]': '1',
     'line_items[0][price_data][currency]': 'eur',
