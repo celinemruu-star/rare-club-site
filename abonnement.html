@@ -277,6 +277,7 @@
     if (!val('fPrenom') || !val('fNom')) { msg.textContent = 'Indique ton prénom et ton nom.'; return; }
     if (!estEmail(val('fEmail'))) { msg.textContent = 'Indique une adresse email valide.'; return; }
     if (val('fTel').replace(/\D/g, '').length < 9) { msg.textContent = 'Indique un numéro de téléphone valide.'; return; }
+    if (!$('fFrom').value) { msg.textContent = 'Dis-nous comment tu nous as connu.'; return; }
     if (!$('fAccord').checked) { msg.textContent = 'Coche la case pour confirmer le paiement mensuel et les conditions de vente.'; return; }
     msg.textContent = ''; btn.disabled = true; btn.textContent = 'Un instant…';
     poster('/api/abonnement', { prenom: val('fPrenom'), nom: val('fNom'), email: val('fEmail'), tel: val('fTel'), source: $('fFrom').value, accord: true })
