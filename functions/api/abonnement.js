@@ -1,8 +1,8 @@
 // Cloudflare Pages Function — /api/abonnement
-// GET : dit seulement si c'est complet, jamais combien de places il reste. POST : réserve une place et ouvre la page de paiement Stripe (39 € par mois).
+// GET : dit seulement si c'est complet, jamais combien de places il reste. POST : réserve une place et ouvre la page de paiement Stripe (39 € par mois, premier paiement le 12 janvier 2027 au plus tôt).
 
 import { CHECKOUT_MINUTES, holdCutoff, newId } from '../lib/billetterie.js';
-import { ABO, json, ready, reserver, restantes, stripe } from '../lib/abonnement.js';
+import { ABO, avantDebut, DEBUT, json, ready, reserver, restantes, stripe } from '../lib/abonnement.js';
 
 export async function onRequestGet({ env }) {
   await ready(env.DB);
@@ -51,6 +51,11 @@ export async function onRequestPost({ request, env }) {
     'metadata[type]': 'abonnement',
     'subscription_data[metadata][type]': 'abonnement',
   });
+  if (avantDebut()) {
+    p.append('subscription_data[billing_cycle_anchor]', String(DEBUT / 1000));
+    p.append('subscription_data[proration_behavior]', 'none');
+    p.append('custom_text[submit][message]', `Tu ne paies rien aujourd'hui. Premier paiement de ${ABO.price} € le 12 janvier 2027, puis chaque mois.`);
+  }
   for (const k of ['id', 'prenom', 'nom', 'email', 'tel', 'source']) p.append(`metadata[${k}]`, a[k]);
 
   try {

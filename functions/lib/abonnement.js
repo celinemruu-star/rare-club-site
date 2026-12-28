@@ -6,6 +6,11 @@ export { json };
 
 export const ABO = { label: 'Les Rares — abonnement RARE Club', price: 39, capacity: 10 };
 
+// L'abonnement démarre le mardi 12 janvier 2027 : avant, la carte est enregistrée mais rien n'est débité.
+// Même date dans abonnement.html (variable DEBUT) et dans les conditions de vente.
+export const DEBUT = Date.parse('2027-01-12T10:00:00+01:00');
+export const avantDebut = () => Date.now() < DEBUT - 3600e3;
+
 // Crée la table au premier passage : rien à exécuter à la main dans la console D1.
 export async function ready(db) {
   await db.prepare(
@@ -61,7 +66,7 @@ export async function envoyer(env, to, subject, contenu) {
 
 export const NOTIFY_EMAIL = 'contact.rareclub@gmail.com';
 
-// Appelé par stripe-webhook.js quand un abonnement vient d'être payé.
+// Appelé par stripe-webhook.js quand un abonnement vient d'être souscrit (payé, ou carte enregistrée avant le 12 janvier).
 export async function abonnementPaye(env, session) {
   await ready(env.DB);
   const m = session.metadata || {};
@@ -82,7 +87,7 @@ export async function abonnementPaye(env, session) {
   await Promise.allSettled([
     envoyer(env, m.email, 'Bienvenue parmi Les Rares — ton abonnement RARE Club',
       `<p style="font-family:Georgia,serif; font-style:italic; font-size:21px; margin:0 0 14px;">Bienvenue parmi Les Rares, ${esc(m.prenom)} !</p>
-       <p>Ton abonnement est actif : ${ABO.price} € par mois, sans engagement. Ta place est réservée à chaque soirée RARE Club.</p>
+       <p>${avantDebut() ? `Ton abonnement commence le mardi 12 janvier. Tu n'as rien payé aujourd'hui : les premiers ${ABO.price} € seront débités le 12 janvier, puis chaque mois.` : `Ton abonnement est actif : ${ABO.price} € par mois.`} C'est sans engagement, et ta place est réservée à 4 soirées RARE Club par mois.</p>
        <p>On t'écrit avant chaque soirée avec le nom de l'invité·e et l'adresse. Si tu ne peux pas venir, préviens-nous 48 h avant en répondant à contact.rareclub@gmail.com.</p>
        <p>Pour changer de carte ou résilier, à tout moment : <a href="https://rareclub.fr/abonnement#gerer" style="color:#5c0e24;">rareclub.fr/abonnement</a></p>`),
     envoyer(env, NOTIFY_EMAIL, `Nouvel abonnement (${n}/${ABO.capacity}) — ${m.prenom} ${m.nom}`,
